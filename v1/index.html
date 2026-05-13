@@ -7,6 +7,7 @@
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 
   <style>
     @font-face {
@@ -34,11 +35,6 @@
     }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
-    .terminal-text {
-      font-family: monospace;
-      color: #4ade80;
-    }
-
     .text-gradient {
       background: linear-gradient(to right, #2563eb, #f97316);
       -webkit-background-clip: text;
@@ -55,7 +51,7 @@
         extend: {
           fontFamily: {
             sans:['Doran', 'sans-serif'],
-            mono:['Consolas', 'Courier New', 'monospace']
+            mono: ['VT323', 'monospace']
           },
           colors: {
             brand: {
