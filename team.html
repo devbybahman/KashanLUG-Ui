@@ -19,7 +19,7 @@
     <!-- ================= MAIN CONTENT ================= -->
     <main class="pt-32 pb-24 px-4 min-h-screen relative">
       <div
-        class="absolute top-0 right-0 -z-10 w-full h-[500px] bg-gradient-to-b from-blue-50 to-transparent opacity-50"
+        class="absolute top-0 right-0 -z-10 w-full h-125 bg-linear-to-b from-blue-50 to-transparent opacity-50"
       ></div>
 
       <div class="max-w-6xl mx-auto">
@@ -83,14 +83,14 @@
             >
               <div
                 x-show="member.isLead"
-                class="absolute -top-3 bg-gradient-to-r from-orange-400 to-blue-accent text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-md z-10 animate-bounce-slow"
+                class="absolute -top-3 bg-linear-to-r from-orange-400 to-blue-accent text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-md z-10 animate-bounce-slow"
               >
                 Core Lead
               </div>
 
               <div class="relative w-24 h-24 mb-4">
                 <div
-                  class="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-400 to-blue-accent opacity-0 group-hover:opacity-100 blur transition-opacity duration-300"
+                  class="absolute inset-0 rounded-full bg-linear-to-tr from-blue-400 to-blue-accent opacity-0 group-hover:opacity-100 blur transition-opacity duration-300"
                 ></div>
                 <img
                   :src="member.avatar"
@@ -187,7 +187,7 @@
         </button>
 
         <div
-          class="h-32 bg-gradient-to-r from-blue-600 to-blue-900 relative"
+          class="h-32 bg-linear-to-r from-blue-600 to-blue-900 relative"
         ></div>
 
         <div class="px-8 pb-8 pt-0 relative text-center">
