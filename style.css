@@ -1,95 +1,211 @@
 @import "tailwindcss";
 
 @theme {
-    --color-brandBlue: #008eb2;
-    --color-flashRed: #520408;
-    --color-grayPrimary: #191919;
-    --color-grayNew: #f4f4f4;
-    --color-borderGray: #dfdfdf;
+  --color-brandBlue: #008eb2;
+  --color-flashRed: #520408;
+  --color-grayPrimary: #191919;
+  --color-grayNew: #f4f4f4;
+  --color-borderGray: #dfdfdf;
 
-    --font-sans: "Doran", sans-serif;
-    --font-mono: "VT323", monospace;
+  --font-sans: "Doran", sans-serif;
+  --font-mono: "VT323", monospace;
 
-    --breakpoint-2lg: 1100px;
-    --breakpoint-3xl: 1440px;
+  --breakpoint-2lg: 1100px;
+  --breakpoint-3xl: 1440px;
 
-    --radius-2lg: 10px;
-    --radius-2.5xl: 20px;
+  --radius-2lg: 10px;
+  --radius-2.5xl: 20px;
+}
+
+@theme {
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-900: #1e3a8a;
+  --color-brand-accent: #f97316;
 }
 
 @font-face {
-    font-family: "Doran";
-    src: url("public/fonts/Doran-Regular.woff") format("woff");
-    font-weight: normal;
+  font-family: "Doran";
+  src: url("public/fonts/Doran-Regular.woff") format("woff");
+  font-weight: normal;
 }
 
-@layer base {
-    body {
-        font-family: "Doran", sans-serif;
-        background-color: #fff;
-        color: #fcfeff;
-    }
+body {
+  font-family: "Doran", sans-serif;
+  background-color: #fff;
+  color: #fcfeff;
 }
 
-@layer components {
-    /* تنظیمات کانتینر اختصاصی شما */
-    .base-container {
-        width: 100%;
-        margin-right: auto;
-        margin-left: auto;
-        padding-right: 15px;
-        padding-left: 15px;
-        max-width: 1440px;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    /* استایل‌های سفارشی Swiper */
-    .swiper-pagination-bullet {
-        width: 8px !important;
-        height: 8px !important;
-        background: #fff !important;
-        opacity: 0.5 !important;
-        transition: all 0.3s !important;
-    }
-    .swiper-pagination-bullet-active {
-        width: 24px !important;
-        border-radius: 4px !important;
-        background: #fff !important;
-        opacity: 1 !important;
-    }
+::-webkit-scrollbar {
+  width: 8px;
+}
 
-    /* انیمیشن‌های هدر */
-    .header-anim {
-        max-height: 500px;
-        opacity: 1;
-        transition: max-height 0.4s ease-in-out, opacity 0.3s ease-in-out, visibility 0.3s;
-        visibility: visible;
-    }
-    .header-hidden {
-        max-height: 0 !important;
-        opacity: 0 !important;
-        visibility: hidden !important;
-        pointer-events: none;
-    }
-    .header-anim-v3 {
-        max-height: 500px;
-        opacity: 1;
-        transition: max-height 0.4s ease-in-out, opacity 0.3s ease-in-out;
-    }
-    .header-hidden-v3 {
-        max-height: 0 !important;
-        opacity: 0 !important;
-        pointer-events: none;
-    }
-    .header-part {
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        max-height: 200px;
-        opacity: 1;
-    }
-    .header-part.collapsed {
-        max-height: 0 !important;
-        opacity: 0 !important;
-        transform: translateY(-20px);
-        pointer-events: none;
-        margin: 0 !important;
-    }
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+/* تنظیمات کانتینر اختصاصی شما */
+.base-container {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 15px;
+  padding-left: 15px;
+  max-width: 1440px;
+}
+
+/* استایل‌های سفارشی Swiper */
+.swiper-pagination-bullet {
+  width: 8px !important;
+  height: 8px !important;
+  background: #fff !important;
+  opacity: 0.5 !important;
+  transition: all 0.3s !important;
+}
+.swiper-pagination-bullet-active {
+  width: 24px !important;
+  border-radius: 4px !important;
+  background: #fff !important;
+  opacity: 1 !important;
+}
+
+/* انیمیشن‌های هدر */
+.header-anim {
+  max-height: 500px;
+  opacity: 1;
+  transition:
+    max-height 0.4s ease-in-out,
+    opacity 0.3s ease-in-out,
+    visibility 0.3s;
+  visibility: visible;
+}
+.header-hidden {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none;
+}
+.header-anim-v3 {
+  max-height: 500px;
+  opacity: 1;
+  transition:
+    max-height 0.4s ease-in-out,
+    opacity 0.3s ease-in-out;
+}
+.header-hidden-v3 {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none;
+}
+.header-part {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  max-height: 200px;
+  opacity: 1;
+}
+.header-part.collapsed {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  transform: translateY(-20px);
+  pointer-events: none;
+  margin: 0 !important;
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background-color: #f97316;
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.text-gradient {
+  background: linear-gradient(to right, #2563eb, #f97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  animation: gradient 3s linear infinite;
+}
+
+.title-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.title-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  right: 0;
+  width: 60%;
+  height: 4px;
+  background-color: #f97316;
+  border-radius: 2px;
+}
+.post-content p {
+  margin-bottom: 1.5rem;
+  line-height: 2.2;
+  color: #374151;
+  font-size: 1.125rem;
+  text-align: justify;
+}
+.post-content h2 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #111827;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+.post-content ul {
+  list-style-type: disc;
+  padding-right: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #374151;
+  line-height: 2;
+}
+.post-content li::marker {
+  color: #f97316;
 }

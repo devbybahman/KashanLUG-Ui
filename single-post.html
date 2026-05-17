@@ -1,308 +1,669 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>نشست ۲۳۵: ویدیو و صدا دیجیتال | کاشان‌لاگ</title>
     <script type="module" src="/main.js"></script>
+  </head>
 
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans:['Doran', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            900: '#1e3a8a',
-                            accent: '#f97316'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        html { scroll-behavior: smooth; }
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        [x-cloak] { display: none !important; }
-
-        .post-content p { margin-bottom: 1.5rem; line-height: 2.2; color: #374151; font-size: 1.125rem; text-align: justify; }
-        .post-content h2 { font-size: 1.5rem; font-weight: 900; color: #111827; margin-top: 2.5rem; margin-bottom: 1rem; }
-        .post-content ul { list-style-type: disc; padding-right: 1.5rem; margin-bottom: 1.5rem; color: #374151; line-height: 2; }
-        .post-content li::marker { color: #f97316; }
-    </style>
-</head>
-
-<body class="bg-gray-50 text-gray-800 antialiased selection:bg-brand-500 selection:text-white"
-      x-data="{
+  <body
+    class="bg-gray-50 text-gray-800 antialiased selection:bg-brand-500 selection:text-white"
+    x-data="{
           scrolled: false,
           scrollPercent: 0,
           mobileMenuOpen: false,
           tagsMenuOpen: false
       }"
-      @scroll.window="
+    @scroll.window="
           scrolled = (window.pageYOffset > 20);
           scrollPercent = Math.round((window.pageYOffset / (document.documentElement.scrollHeight - window.innerHeight)) * 100);
-      ">
-
-<!-- ================= HEADER ================= -->
-<header class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent"
-        :class="scrolled ? 'bg-white/90 backdrop-blur-md shadow-sm border-gray-200 py-3' : 'bg-white py-4 border-b border-gray-100'">
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      "
+  >
+    <!-- ================= HEADER ================= -->
+    <header
+      class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent"
+      :class="scrolled ? 'bg-white/90  backdrop-blur-md shadow-sm border-gray-200 py-3' : 'bg-white py-4 border-b border-gray-100'"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between">
+          <div class="flex items-center gap-6">
+            <button
+              @click="mobileMenuOpen = !mobileMenuOpen; tagsMenuOpen = false"
+              class="md:hidden text-brand-600 hover:text-brand-900 transition flex items-center gap-2"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                ></path>
+              </svg>
+              <span class="text-sm font-bold text-gray-700">منوی اصلی</span>
+            </button>
 
+            <nav class="hidden md:flex gap-6 items-center">
+              <a
+                href="index.html"
+                class="text-sm font-semibold text-gray-500 hover:text-brand-600 transition"
+                >خانه</a
+              >
+              <a
+                href="posts.html"
+                class="text-sm font-bold text-brand-500 hover:text-brand-900"
+                >پست‌های آزاد</a
+              >
+              <a
+                href="team.html"
+                class="text-sm font-semibold text-gray-500 hover:text-brand-600 transition"
+                >تیم اجرایی</a
+              >
+              <a
+                href="#"
+                class="text-sm font-semibold text-gray-500 hover:text-brand-600 transition"
+                >لینک‌های مفید</a
+              >
+            </nav>
+          </div>
 
-            <div class="flex items-center gap-6">
-
-                <button @click="mobileMenuOpen = !mobileMenuOpen; tagsMenuOpen = false" class="md:hidden text-brand-600 hover:text-brand-900 transition flex items-center gap-2">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                    <span class="text-sm font-bold text-gray-700">منوی اصلی</span>
-                </button>
-
-
-                <nav class="hidden md:flex gap-6 items-center">
-                    <a href="index.html" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition">خانه</a>
-                    <a href="posts.html" class="text-sm font-bold text-brand-600 hover:text-brand-900">پست‌های آزاد</a>
-                    <a href="team.html" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition">تیم اجرایی</a>
-                    <a href="#" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition">لینک‌های مفید</a>
-                </nav>
-            </div>
-
-
-            <div class="flex items-center gap-2">
-                <button @click="tagsMenuOpen = !tagsMenuOpen; mobileMenuOpen = false" class="flex items-center gap-2 text-gray-600 hover:text-brand-600 transition group">
-                    <span class="text-sm font-medium hidden md:block">برچسب‌ها</span>
-                    <span class="text-sm font-bold text-gray-700 md:hidden">برچسب‌ها</span>
-                    <svg class="w-5 h-5 text-orange-500 group-hover:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
-                </button>
-            </div>
-
+          <div class="flex items-center gap-2">
+            <button
+              @click="tagsMenuOpen = !tagsMenuOpen; mobileMenuOpen = false"
+              class="flex items-center gap-2 text-gray-600 hover:text-brand-600 transition group"
+            >
+              <span class="text-sm font-medium hidden md:block">برچسب‌ها</span>
+              <span class="text-sm font-bold text-gray-700 md:hidden"
+                >برچسب‌ها</span
+              >
+              <svg
+                class="w-5 h-5 text-orange-500 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h7"
+                ></path>
+              </svg>
+            </button>
+          </div>
         </div>
-    </div>
+      </div>
 
-    <!-- Reading Progress Bar -->
-    <div class="absolute bottom-0 left-0 h-1 bg-brand-accent transition-all duration-150 ease-out" :style="'width: ' + scrollPercent + '%'"></div>
-    <div x-show="mobileMenuOpen" x-collapse x-cloak class="md:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full">
+      <!-- Reading Progress Bar -->
+      <div
+        class="absolute bottom-0 left-0 h-1 bg-brand-accent transition-all duration-150 ease-out"
+        :style="'width: ' + scrollPercent + '%'"
+      ></div>
+      <div
+        x-show="mobileMenuOpen"
+        @click.outside="mobileMenuOpen = false"
+        x-collapse
+        x-cloak
+        class="md:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full"
+      >
         <div class="px-4 pt-2 pb-4 space-y-1 flex flex-col">
-            <a href="#" class="block px-3 py-2 rounded-lg text-base font-bold text-brand-600 bg-brand-50">خانه</a>
-            <a href="posts.html" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-brand-600">نشست‌های لاگ</a>
-            <a href="#" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-brand-600">پست‌های آزاد</a>
-            <a href="#" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-brand-600">درباره ما</a>
-            <a href="#" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-brand-600">لینک‌های مفید</a>
+          <a
+            href="/index.html"
+            class="block px-3 py-2 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-brand-600"
+            >خانه</a
+          >
+          <a
+            href="/posts.html"
+            class="block px-3 py-2 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-brand-600"
+            >پست‌های آزاد</a
+          >
+          <a
+            href="/team.html"
+            class="block px-3 py-2 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-brand-600"
+            >تیم اجرایی</a
+          >
+          <a
+            href="#"
+            class="block px-3 py-2 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-brand-600"
+            >لینک‌های مفید</a
+          >
         </div>
-    </div>
+      </div>
 
-    <div x-show="tagsMenuOpen" x-collapse x-cloak class="bg-white border-t border-gray-100 shadow-lg absolute w-full left-0">
-        <div class="px-4 py-6 max-w-7xl mx-auto flex flex-wrap gap-2 justify-end">
-            <a href="#" class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs hover:bg-brand-500 hover:text-white transition">لینوکس</a>
-            <a href="#" class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs hover:bg-brand-500 hover:text-white transition">متن‌باز</a>
-            <a href="#" class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs hover:bg-brand-500 hover:text-white transition">برنامه‌نویسی</a>
-            <a href="#" class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs hover:bg-brand-500 hover:text-white transition">امنیت</a>
-            <a href="#" class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs hover:bg-brand-500 hover:text-white transition">گزارش نشست</a>
+      <div
+        x-show="tagsMenuOpen"
+        x-collapse
+        @click.outside="tagsMenuOpen = false"
+        x-cloak
+        class="bg-white border-t border-gray-100 shadow-lg absolute w-full left-0"
+      >
+        <div
+          class="px-4 py-6 max-w-7xl mx-auto flex flex-wrap gap-2 justify-end"
+        >
+          <a
+            href="#"
+            class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs hover:bg-brand-500 hover:text-white transition"
+            >لینوکس</a
+          >
+          <a
+            href="#"
+            class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs hover:bg-brand-500 hover:text-white transition"
+            >متن‌باز</a
+          >
+          <a
+            href="#"
+            class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs hover:bg-brand-500 hover:text-white transition"
+            >برنامه‌نویسی</a
+          >
+          <a
+            href="#"
+            class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs hover:bg-brand-500 hover:text-white transition"
+            >امنیت</a
+          >
+          <a
+            href="#"
+            class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs hover:bg-brand-500 hover:text-white transition"
+            >گزارش نشست</a
+          >
         </div>
-    </div>
-</header>
+      </div>
+    </header>
 
-<!-- ================= SINGLE POST  ================= -->
-<main class="pt-32 pb-24 px-4 min-h-screen">
+    <!-- ================= SINGLE POST  ================= -->
+    <main class="pt-32 pb-24 px-4 min-h-screen">
+      <article
+        class="max-w-4xl mx-auto bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden"
+      >
+        <div
+          class="relative w-full aspect-[16/9] sm:aspect-[21/9] bg-gray-100 overflow-hidden"
+        >
+          <img
+            src="https://placehold.co/1200x600/1e3a8a/ffffff?text=KashanLUG+Event+235"
+            alt="پوستر رویداد"
+            class="w-full h-full object-cover"
+          />
 
-    <article class="max-w-4xl mx-auto bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
-
-        <div class="relative w-full aspect-[16/9] sm:aspect-[21/9] bg-gray-100 overflow-hidden">
-            <img src="https://placehold.co/1200x600/1e3a8a/ffffff?text=KashanLUG+Event+235" alt="پوستر رویداد" class="w-full h-full object-cover">
-
-            <div class="absolute top-6 right-6 bg-white/90 backdrop-blur px-4 py-1.5 rounded-full shadow-lg">
-                <span class="text-sm font-bold text-brand-600">گزارش نشست</span>
-            </div>
+          <div
+            class="absolute top-6 right-6 bg-white/90 backdrop-blur px-4 py-1.5 rounded-full shadow-lg"
+          >
+            <span class="text-sm font-bold text-brand-600">گزارش نشست</span>
+          </div>
         </div>
 
         <div class="p-6 sm:p-12">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <nav class="flex text-sm text-gray-500 gap-2">
+              <a href="#" class="hover:text-brand-600 transition">خانه</a>
+              <span>/</span>
+              <a href="#" class="hover:text-brand-600 transition"
+                >نشست‌های لاگ</a
+              >
+              <span>/</span>
+              <span class="text-gray-800 font-medium">نشست ۲۳۵</span>
+            </nav>
+            <span
+              class="text-sm text-gray-500 bg-gray-50 px-3 py-1 rounded-lg border border-gray-100"
+              >منتشر شده در: ۳ آبان ۱۴۰۳</span
+            >
+          </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-                <nav class="flex text-sm text-gray-500 gap-2">
-                    <a href="#" class="hover:text-brand-600 transition">خانه</a>
-                    <span>/</span>
-                    <a href="#" class="hover:text-brand-600 transition">نشست‌های لاگ</a>
-                    <span>/</span>
-                    <span class="text-gray-800 font-medium">نشست ۲۳۵</span>
-                </nav>
-                <span class="text-sm text-gray-500  bg-gray-50 px-3 py-1 rounded-lg border border-gray-100">منتشر شده در: ۳ آبان ۱۴۰۳</span>
+          <h1
+            class="text-[26px] sm:text-4xl md:text-5xl font-black text-gray-900 leading-[1.4] mb-8"
+          >
+            گزارش نشست ۲۳۵: ویدیو و صدا دیجیتال با نگاهی به FFmpeg
+          </h1>
+
+          <div
+            class="bg-brand-50 border border-brand-100 rounded-2xl p-6 sm:p-8 mb-12 grid grid-cols-1 sm:grid-cols-2 gap-6 relative overflow-hidden"
+          >
+            <svg
+              class="absolute left-0 bottom-0 w-32 h-32 text-brand-500 opacity-5 transform -translate-x-10 translate-y-10"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"
+              />
+            </svg>
+
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-brand-600 shadow-sm shrink-0"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-sm text-gray-500 mb-1"
+                  >ارائه‌دهنده</span
+                >
+                <strong class="text-lg text-gray-900">سید رحیم فیروزی</strong>
+              </div>
             </div>
 
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 leading-[1.4] mb-8">
-                گزارش نشست ۲۳۵: ویدیو و صدا دیجیتال با نگاهی به FFmpeg
-            </h1>
-
-            <div class="bg-brand-50 border border-brand-100 rounded-2xl p-6 sm:p-8 mb-12 grid grid-cols-1 sm:grid-cols-2 gap-6 relative overflow-hidden">
-
-                <svg class="absolute left-0 bottom-0 w-32 h-32 text-brand-500 opacity-5 transform -translate-x-10 translate-y-10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
-
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-brand-600 shadow-sm shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                    </div>
-                    <div>
-                        <span class="block text-sm text-gray-500 mb-1">ارائه‌دهنده</span>
-                        <strong class="text-lg text-gray-900">سید رحیم فیروزی</strong>
-                    </div>
-                </div>
-
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-brand-accent shadow-sm shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-                    </div>
-                    <div>
-                        <span class="block text-sm text-gray-500 mb-1">عنوان ارائه</span>
-                        <strong class="text-lg text-gray-900">پردازش مدیا با FFmpeg</strong>
-                    </div>
-                </div>
-
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-green-600 shadow-sm shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                    </div>
-                    <div>
-                        <span class="block text-sm text-gray-500 mb-1">زمان برگزاری</span>
-                        <strong class="text-base text-gray-900">شنبه ۳ آذر ۱۴۰۷ - ۱۷:۳۰</strong>
-                    </div>
-                </div>
-
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-purple-600 shadow-sm shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                    </div>
-                    <div>
-                        <span class="block text-sm text-gray-500 mb-1">مکان</span>
-                        <strong class="text-base text-gray-900">دانشکده مهندسی ۲، سالن مطهری</strong>
-                    </div>
-                </div>
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-brand-accent shadow-sm shrink-0"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-sm text-gray-500 mb-1"
+                  >عنوان ارائه</span
+                >
+                <strong class="text-lg text-gray-900"
+                  >پردازش مدیا با FFmpeg</strong
+                >
+              </div>
             </div>
 
-            <div class="post-content">
-                <p>
-                    معرفی جزئی موضوع نشست:
-                </p>
-                <p>
-                    در این نشست، ما به بررسی دنیای جذاب ویدیو و صدا دیجیتال خواهیم پرداخت و با ابزار محبوب و قدرتمند <strong>FFmpeg</strong> کار خواهیم کرد. این ابزار قدرتمند به عنوان یک تکنولوژی کلیدی در ویرایش، تبدیل فرمت و حتی پخش زنده پرونده‌های صوتی و تصویری شناخته می‌شود. اگر تا به حال نیاز داشته‌اید حجم یک ویدیو را کم کنید بدون اینکه کیفیتش به شدت افت کند، یا خواسته‌اید فرمت‌های مختلف را به هم تبدیل کنید، قطعا نام این ابزار را شنیده‌اید.
-                </p>
-
-
-                <blockquote class="bg-gray-50 border-r-4 border-brand-accent p-6 rounded-l-2xl my-8 italic text-gray-700 font-medium">
-                    این جلسه برای علاقه‌مندان به دنیای ویدیو و صدا، چه تازه‌کارها و چه افراد با تجربه، بسیار مفید خواهد بود و پیشنهاد می‌کنیم با لپ‌تاپ‌های خود (ترجیحاً دارای توزیع‌های گنو/لینوکس) در جلسه حاضر شوید تا به صورت عملی تمارین را انجام دهیم.
-                </blockquote>
-
-                <h2>سرفصل‌های این ارائه</h2>
-                <ul>
-                    <li>آشنایی با مفاهیم پایه‌ای Codec و Container در مدیا.</li>
-                    <li>نصب و راه‌اندازی FFmpeg در توزیع‌های مختلف لینوکس.</li>
-                    <li>دستورات پرکاربرد برای تبدیل فرمت‌ها (مثلا MP4 به WebM).</li>
-                    <li>چگونه حجم ویدیوها را بدون افت کیفیت محسوس کاهش دهیم؟</li>
-                    <li>استخراج صدا از ویدیو و برعکس.</li>
-                </ul>
-
-                <p>
-                    در انتهای جلسه نیز، یک زمان ۳۰ دقیقه‌ای برای پرسش و پاسخ (Q&A) در نظر گرفته شده است تا دوستانی که در پروژه‌های شخصی خود با چالش‌های پردازش مدیا روبرو هستند، بتوانند سوالات خود را مطرح کنند.
-                </p>
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-green-600 shadow-sm shrink-0"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-sm text-gray-500 mb-1"
+                  >زمان برگزاری</span
+                >
+                <strong class="text-base text-gray-900"
+                  >شنبه ۳ آذر ۱۴۰۷ - ۱۷:۳۰</strong
+                >
+              </div>
             </div>
 
-
-            <div class="mt-12 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6">
-
-                <div class="flex flex-wrap gap-2">
-                    <span class="text-sm font-bold text-gray-900 ml-2">برچسب‌ها:</span>
-                    <a href="#" class="bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg text-xs hover:bg-brand-500 hover:text-white transition">FFmpeg</a>
-                    <a href="#" class="bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg text-xs hover:bg-brand-500 hover:text-white transition">لینوکس</a>
-                    <a href="#" class="bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg text-xs hover:bg-brand-500 hover:text-white transition">گزارش نشست</a>
-                </div>
-
-                <div class="flex items-center gap-3">
-                    <span class="text-sm font-bold text-gray-900">اشتراک‌گذاری:</span>
-                    <a href="#" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-[#0088cc] hover:text-white transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12"/></svg></a>
-                    <a href="#" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-[#1DA1F2] hover:text-white transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
-                </div>
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-purple-600 shadow-sm shrink-0"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  ></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-sm text-gray-500 mb-1">مکان</span>
+                <strong class="text-base text-gray-900"
+                  >دانشکده مهندسی ۲، سالن مطهری</strong
+                >
+              </div>
             </div>
+          </div>
 
-
-            <div class="mt-8 bg-gray-50 rounded-2xl p-6 flex items-center gap-5">
-                <div class="w-16 h-16 rounded-full bg-brand-200 text-brand-700 flex items-center justify-center font-bold text-2xl shrink-0 border-2  shadow-sm">
-                    گ
-                </div>
-                <div>
-                    <span class="text-xs text-gray-500 mb-1 block">ارسال کننده:</span>
-                    <h4 class="font-bold text-gray-900 text-lg">گودرز جعفری</h4>
-                    <p class="text-sm text-gray-600 mt-1">یکی از اعضای فعال جامعه کاشان‌لاگ و علاقه‌مند به تکنولوژی‌های متن‌باز.</p>
-                </div>
-            </div>
-
-        </div>
-    </article>
-</main>
-
-<!-- ================= FOOTER ================= -->
-<footer class="bg-gray-900 text-gray-300 pt-16 pb-8 border-t-[6px] border-orange-500 relative overflow-hidden">
-
-
-    <svg class="absolute -right-20 -bottom-20 w-96 h-96 text-gray-800 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-
-    <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-12 mb-12 relative z-10 text-center md:text-right">
-
-        <div class="md:col-span-5 flex flex-col items-center md:items-start">
-            <div class="flex items-center gap-3 mb-4 text-white">
-                <svg class="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                <span class="font-black text-2xl tracking-widest ">KASHANLUG</span>
-            </div>
-            <p class="text-sm text-gray-400 leading-relaxed max-w-sm">
-                جامعه‌ای برای دوست‌داران لینوکس، نرم‌افزارهای آزاد و تکنولوژی‌های متن‌باز در شهر زیبای کاشان. ما بر این باوریم که دانش باید برای همه آزاد باشد.
+          <div class="post-content">
+            <p>معرفی جزئی موضوع نشست:</p>
+            <p>
+              در این نشست، ما به بررسی دنیای جذاب ویدیو و صدا دیجیتال خواهیم
+              پرداخت و با ابزار محبوب و قدرتمند <strong>FFmpeg</strong> کار
+              خواهیم کرد. این ابزار قدرتمند به عنوان یک تکنولوژی کلیدی در
+              ویرایش، تبدیل فرمت و حتی پخش زنده پرونده‌های صوتی و تصویری شناخته
+              می‌شود. اگر تا به حال نیاز داشته‌اید حجم یک ویدیو را کم کنید بدون
+              اینکه کیفیتش به شدت افت کند، یا خواسته‌اید فرمت‌های مختلف را به هم
+              تبدیل کنید، قطعا نام این ابزار را شنیده‌اید.
             </p>
+
+            <blockquote
+              class="bg-gray-50 border-r-4 border-brand-accent p-6 rounded-l-2xl my-8 italic text-gray-700 font-medium"
+            >
+              این جلسه برای علاقه‌مندان به دنیای ویدیو و صدا، چه تازه‌کارها و چه
+              افراد با تجربه، بسیار مفید خواهد بود و پیشنهاد می‌کنیم با
+              لپ‌تاپ‌های خود (ترجیحاً دارای توزیع‌های گنو/لینوکس) در جلسه حاضر
+              شوید تا به صورت عملی تمارین را انجام دهیم.
+            </blockquote>
+
+            <h2>سرفصل‌های این ارائه</h2>
+            <ul>
+              <li>آشنایی با مفاهیم پایه‌ای Codec و Container در مدیا.</li>
+              <li>نصب و راه‌اندازی FFmpeg در توزیع‌های مختلف لینوکس.</li>
+              <li>دستورات پرکاربرد برای تبدیل فرمت‌ها (مثلا MP4 به WebM).</li>
+              <li>چگونه حجم ویدیوها را بدون افت کیفیت محسوس کاهش دهیم؟</li>
+              <li>استخراج صدا از ویدیو و برعکس.</li>
+            </ul>
+
+            <p>
+              در انتهای جلسه نیز، یک زمان ۳۰ دقیقه‌ای برای پرسش و پاسخ (Q&A) در
+              نظر گرفته شده است تا دوستانی که در پروژه‌های شخصی خود با چالش‌های
+              پردازش مدیا روبرو هستند، بتوانند سوالات خود را مطرح کنند.
+            </p>
+          </div>
+
+          <div
+            class="mt-12 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6"
+          >
+            <div class="flex flex-wrap gap-2">
+              <span class="text-sm font-bold text-gray-900 ml-2"
+                >برچسب‌ها:</span
+              >
+              <a
+                href="#"
+                class="bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg text-xs hover:bg-brand-500 hover:text-white transition"
+                >FFmpeg</a
+              >
+              <a
+                href="#"
+                class="bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg text-xs hover:bg-brand-500 hover:text-white transition"
+                >لینوکس</a
+              >
+              <a
+                href="#"
+                class="bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg text-xs hover:bg-brand-500 hover:text-white transition"
+                >گزارش نشست</a
+              >
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="text-sm font-bold text-gray-900">اشتراک‌گذاری:</span>
+              <a
+                href="#"
+                class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-[#0088cc] hover:text-white transition"
+                ><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 0C5.373 0 0 5.373 0 12c0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12"
+                  /></svg
+              ></a>
+              <a
+                href="#"
+                class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-[#1DA1F2] hover:text-white transition"
+                ><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+
+          <div class="mt-8 bg-gray-50 rounded-2xl p-6 flex items-center gap-5">
+            <div
+              class="w-16 h-16 rounded-full bg-brand-50 text-brand-500 flex items-center justify-center font-bold text-2xl shrink-0 border-2 shadow-sm"
+            >
+              گ
+            </div>
+            <div>
+              <span class="text-xs text-gray-500 mb-1 block">ارسال کننده:</span>
+              <h4 class="font-bold text-gray-900 text-lg">گودرز جعفری</h4>
+              <p class="text-sm text-gray-600 mt-1">
+                یکی از اعضای فعال جامعه کاشان‌لاگ و علاقه‌مند به تکنولوژی‌های
+                متن‌باز.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer
+      class="bg-gray-900 text-gray-300 pt-16 pb-8 border-t-[6px] border-orange-500 relative overflow-hidden"
+    >
+      <svg
+        class="absolute -right-20 -bottom-20 w-96 h-96 text-gray-800 opacity-50"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1"
+          d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+        ></path>
+      </svg>
+
+      <div
+        class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-12 mb-12 relative z-10 text-center md:text-right"
+      >
+        <div class="md:col-span-5 flex flex-col items-center md:items-start">
+          <div class="flex items-center gap-3 mb-4 text-white">
+            <svg
+              class="w-8 h-8 text-orange-500"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+              ></path>
+            </svg>
+            <span class="font-black text-2xl tracking-widest">KASHANLUG</span>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed max-w-sm">
+            جامعه‌ای برای دوست‌داران لینوکس، نرم‌افزارهای آزاد و تکنولوژی‌های
+            متن‌باز در شهر زیبای کاشان. ما بر این باوریم که دانش باید برای همه
+            آزاد باشد.
+          </p>
         </div>
 
         <div class="md:col-span-3">
-            <h4 class="text-white font-bold mb-6 text-lg">دسترسی سریع</h4>
-            <ul class="space-y-4">
-                <li><a href="#" class="text-sm text-gray-400 hover:text-orange-400 transition flex items-center justify-center md:justify-start gap-2"><svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg> خانه</a></li>
-                <li><a href="#" class="text-sm text-gray-400 hover:text-orange-400 transition flex items-center justify-center md:justify-start gap-2"><svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg> آرشیو نشست‌ها</a></li>
-                <li><a href="#" class="text-sm text-gray-400 hover:text-orange-400 transition flex items-center justify-center md:justify-start gap-2"><svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg> پست‌های آزاد</a></li>
-            </ul>
+          <h4 class="text-white font-bold mb-6 text-lg">دسترسی سریع</h4>
+          <ul class="space-y-4">
+            <li>
+              <a
+                href="#"
+                class="text-sm text-gray-400 hover:text-orange-400 transition flex items-center justify-center md:justify-start gap-2"
+                ><svg
+                  class="w-4 h-4 rotate-180"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7"
+                  ></path>
+                </svg>
+                خانه</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-sm text-gray-400 hover:text-orange-400 transition flex items-center justify-center md:justify-start gap-2"
+                ><svg
+                  class="w-4 h-4 rotate-180"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7"
+                  ></path>
+                </svg>
+                آرشیو نشست‌ها</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-sm text-gray-400 hover:text-orange-400 transition flex items-center justify-center md:justify-start gap-2"
+                ><svg
+                  class="w-4 h-4 rotate-180"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7"
+                  ></path>
+                </svg>
+                پست‌های آزاد</a
+              >
+            </li>
+          </ul>
         </div>
 
         <div class="md:col-span-4">
-            <h4 class="text-white font-bold mb-6 text-lg">ارتباط با ما</h4>
-            <ul class="space-y-4">
-                <li><a href="mailto:info@kashanlug.ir" class="text-sm text-gray-400 hover:text-white transition flex items-center justify-center md:justify-start gap-3"><svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> info@kashanlug.ir</a></li>
-                <li><a href="#" class="text-sm text-gray-400 hover:text-white transition flex items-center justify-center md:justify-start gap-3"><svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12"/></svg> سورس‌کدها (GitHub)</a></li>
-                <li><a href="#" class="text-sm text-gray-400 hover:text-white transition flex items-center justify-center md:justify-start gap-3"><svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg> کانال تلگرام</a></li>
-            </ul>
+          <h4 class="text-white font-bold mb-6 text-lg">ارتباط با ما</h4>
+          <ul class="space-y-4">
+            <li>
+              <a
+                href="mailto:info@kashanlug.ir"
+                class="text-sm text-gray-400 hover:text-white transition flex items-center justify-center md:justify-start gap-3"
+                ><svg
+                  class="w-5 h-5 text-gray-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  ></path>
+                </svg>
+                info@kashanlug.ir</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-sm text-gray-400 hover:text-white transition flex items-center justify-center md:justify-start gap-3"
+                ><svg
+                  class="w-5 h-5 text-gray-500"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 0C5.373 0 0 5.373 0 12c0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12"
+                  />
+                </svg>
+                سورس‌کدها (GitHub)</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-sm text-gray-400 hover:text-white transition flex items-center justify-center md:justify-start gap-3"
+                ><svg
+                  class="w-5 h-5 text-gray-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
+                  ></path>
+                </svg>
+                کانال تلگرام</a
+              >
+            </li>
+          </ul>
         </div>
-    </div>
+      </div>
 
-    <div class="border-t border-gray-700 max-w-6xl mx-auto px-4 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-        <p class="text-xs text-gray-500">© ۱۴۰۵ کاشان‌لاگ. کپی‌برداری با ذکر منبع آزاد است.</p>
+      <div
+        class="border-t border-gray-700 max-w-6xl mx-auto px-4 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+      >
+        <p class="text-xs text-gray-500">
+          © ۱۴۰۵ کاشان‌لاگ. کپی‌برداری با ذکر منبع آزاد است.
+        </p>
         <div class="flex gap-4">
-            <a href="#" class="text-gray-500 hover:text-white"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></a>
-            <a href="#" class="text-gray-500 hover:text-white"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+          <a href="#" class="text-gray-500 hover:text-white"
+            ><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"
+              /></svg
+          ></a>
+          <a href="#" class="text-gray-500 hover:text-white"
+            ><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"
+              /></svg
+          ></a>
         </div>
-    </div>
-</footer>
+      </div>
+    </footer>
 
-<!-- SCROLL TO BALA -->
-<button x-show="scrolled"
-        x-transition
-        @click="window.scrollTo({top: 0, behavior: 'smooth'})"
-        class="fixed bottom-6 left-6 bg-[#2d2d2d] text-white p-3 rounded-full shadow-xl hover:bg-brand-700 transition-all z-50">
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
-</button>
-
-</body>
+    <!-- SCROLL TO BALA -->
+    <button
+      x-show="scrolled"
+      x-transition
+      @click="window.scrollTo({top: 0, behavior: 'smooth'})"
+      class="fixed bottom-6 left-6 bg-[#2d2d2d] text-white p-3 rounded-full shadow-xl hover:bg-brand-700 transition-all z-50"
+    >
+      <svg
+        class="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M5 15l7-7 7 7"
+        ></path>
+      </svg>
+    </button>
+  </body>
 </html>
