@@ -75,9 +75,9 @@
 
 
                 <nav class="hidden md:flex gap-6 items-center">
-                    <a href="index.html" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition">خانه</a>
-                    <a href="posts.html" class="text-sm font-bold text-brand-600 hover:text-brand-900">پست‌های آزاد</a>
-                    <a href="team.html" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition">تیم اجرایی</a>
+                    <a href="/index.html" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition">خانه</a>
+                    <a href="/posts.html" class="text-sm font-bold text-brand-600 hover:text-brand-900">پست‌های آزاد</a>
+                    <a href="/team.html" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition">تیم اجرایی</a>
                     <a href="#" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition">لینک‌های مفید</a>
                 </nav>
             </div>
@@ -260,15 +260,15 @@
             loading: false,
 
             allPosts:[
-                { id: 1, title: 'معرفی هیوگو', excerpt: 'هیوگو یک استاتیک سایت جنریتور (Static Site Generator) بسیار سریع است که با زبان Go نوشته شده...', author: 'رضا علوی', date: '۱۴۰۳/۰۲/۱۵', category: 'توسعه وب', readTime: 5, link: '/kashanlug/v1/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=Hugo+Intro' },
-                { id: 2, title: 'راهنمای شروع سریع داکر', excerpt: 'در این مقاله به بررسی مفاهیم اولیه کانتینرها و نحوه راه‌اندازی سریع داکر در محیط لینوکس می‌پردازیم...', author: 'سارا احمدی', date: '۱۴۰۳/۰۲/۱۰', category: 'دواپس', readTime: 8, link: '/kashanlug/v1/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=Docker+Guide' },
-                { id: 3, title: 'معرفی RustDesk به عنوان جایگزین', excerpt: 'جایگزین آزاد برای TeamViewer و AnyDesk با امکان سلف‌هاست کردن و امنیت بالا برای سازمان‌ها...', author: 'علی حسینی', date: '۱۴۰۳/۰۲/۰۵', category: 'نرم‌افزار آزاد', readTime: 4, link: '/kashanlug/v1/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=RustDesk' },
-                { id: 4, title: 'چرا باید از لینوکس استفاده کنیم؟', excerpt: 'دلایل منطقی و امنیتی برای مهاجرت از ویندوز به توزیع‌های مختلف گنو/لینوکس برای برنامه‌نویسان...', author: 'محمد کریمی', date: '۱۴۰۳/۰۱/۲۸', category: 'لینوکس', readTime: 12, link: '/kashanlug/v1/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=Why+Linux' },
-                { id: 5, title: 'آشنایی با Git و Github', excerpt: 'آموزش گام به گام سیستم کنترل نسخه گیت و نحوه مشارکت در پروژه‌های متن‌باز گیت‌هاب...', author: 'مریم نوری', date: '۱۴۰۳/۰۱/۲۰', category: 'برنامه‌نویسی', readTime: 6, link: '/kashanlug/v1/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=Git+Tutorial' },
-                { id: 6, title: 'معرفی توزیع اوبونتو ۲۴.۰۴', excerpt: 'بررسی ویژگی‌های جدید و تغییرات هیجان‌انگیز در آخرین نسخه پشتیبانی طولانی مدت (LTS) اوبونتو...', author: 'حسین اکبری', date: '۱۴۰۳/۰۱/۱۵', category: 'اخبار لینوکس', readTime: 7, link: '/kashanlug/v1/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=Ubuntu+24.04' },
-                { id: 7, title: 'کانفیگ اولیه سرور اوبونتو', excerpt: 'اقدامات امنیتی و ضروری پس از خرید سرور مجازی (VPS) اوبونتو برای جلوگیری از هک شدن...', author: 'رضا علوی', date: '۱۴۰۲/۱۲/۲۵', category: 'امنیت', readTime: 10, link: '/kashanlug/v1/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=Server+Config' },
-                { id: 8, title: 'Vim یا Nano؟ مسئله این است!', excerpt: 'مقایسه جامع بین دو ویرایشگر متن محبوب محیط ترمینال و راهنمای انتخاب بهترین گزینه...', author: 'سارا احمدی', date: '۱۴۰۲/۱۲/۱۸', category: 'ترمینال', readTime: 5, link: '/kashanlug/v1/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=Vim+vs+Nano' },
-                { id: 9, title: 'بهینه‌سازی مصرف باتری در لینوکس', excerpt: 'ابزارها و ترفندهایی برای افزایش عمر باتری لپ‌تاپ در هنگام استفاده از توزیع‌های گنو/لینوکس...', author: 'علی حسینی', date: '۱۴۰۲/۱۲/۱۰', category: 'آموزش', readTime: 6, link: '/kashanlug/v1/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=Linux+Battery' },
+                { id: 1, title: 'معرفی هیوگو', excerpt: 'هیوگو یک استاتیک سایت جنریتور (Static Site Generator) بسیار سریع است که با زبان Go نوشته شده...', author: 'رضا علوی', date: '۱۴۰۳/۰۲/۱۵', category: 'توسعه وب', readTime: 5, link: '/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=Hugo+Intro' },
+                { id: 2, title: 'راهنمای شروع سریع داکر', excerpt: 'در این مقاله به بررسی مفاهیم اولیه کانتینرها و نحوه راه‌اندازی سریع داکر در محیط لینوکس می‌پردازیم...', author: 'سارا احمدی', date: '۱۴۰۳/۰۲/۱۰', category: 'دواپس', readTime: 8, link: '/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=Docker+Guide' },
+                { id: 3, title: 'معرفی RustDesk به عنوان جایگزین', excerpt: 'جایگزین آزاد برای TeamViewer و AnyDesk با امکان سلف‌هاست کردن و امنیت بالا برای سازمان‌ها...', author: 'علی حسینی', date: '۱۴۰۳/۰۲/۰۵', category: 'نرم‌افزار آزاد', readTime: 4, link: '/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=RustDesk' },
+                { id: 4, title: 'چرا باید از لینوکس استفاده کنیم؟', excerpt: 'دلایل منطقی و امنیتی برای مهاجرت از ویندوز به توزیع‌های مختلف گنو/لینوکس برای برنامه‌نویسان...', author: 'محمد کریمی', date: '۱۴۰۳/۰۱/۲۸', category: 'لینوکس', readTime: 12, link: '/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=Why+Linux' },
+                { id: 5, title: 'آشنایی با Git و Github', excerpt: 'آموزش گام به گام سیستم کنترل نسخه گیت و نحوه مشارکت در پروژه‌های متن‌باز گیت‌هاب...', author: 'مریم نوری', date: '۱۴۰۳/۰۱/۲۰', category: 'برنامه‌نویسی', readTime: 6, link: '/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=Git+Tutorial' },
+                { id: 6, title: 'معرفی توزیع اوبونتو ۲۴.۰۴', excerpt: 'بررسی ویژگی‌های جدید و تغییرات هیجان‌انگیز در آخرین نسخه پشتیبانی طولانی مدت (LTS) اوبونتو...', author: 'حسین اکبری', date: '۱۴۰۳/۰۱/۱۵', category: 'اخبار لینوکس', readTime: 7, link: '/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=Ubuntu+24.04' },
+                { id: 7, title: 'کانفیگ اولیه سرور اوبونتو', excerpt: 'اقدامات امنیتی و ضروری پس از خرید سرور مجازی (VPS) اوبونتو برای جلوگیری از هک شدن...', author: 'رضا علوی', date: '۱۴۰۲/۱۲/۲۵', category: 'امنیت', readTime: 10, link: '/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=Server+Config' },
+                { id: 8, title: 'Vim یا Nano؟ مسئله این است!', excerpt: 'مقایسه جامع بین دو ویرایشگر متن محبوب محیط ترمینال و راهنمای انتخاب بهترین گزینه...', author: 'سارا احمدی', date: '۱۴۰۲/۱۲/۱۸', category: 'ترمینال', readTime: 5, link: '/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=Vim+vs+Nano' },
+                { id: 9, title: 'بهینه‌سازی مصرف باتری در لینوکس', excerpt: 'ابزارها و ترفندهایی برای افزایش عمر باتری لپ‌تاپ در هنگام استفاده از توزیع‌های گنو/لینوکس...', author: 'علی حسینی', date: '۱۴۰۲/۱۲/۱۰', category: 'آموزش', readTime: 6, link: '/single-post.html', image: 'https://placehold.co/600x450/1e3a8a/ffffff?text=Linux+Battery' },
             ],
 
             get visiblePosts() {

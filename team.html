@@ -78,9 +78,9 @@
                 </button>
 
                 <nav class="hidden md:flex gap-6 items-center">
-                    <a href="index.html" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition">خانه</a>
-                    <a href="posts.html" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition">پست‌های آزاد</a>
-                    <a href="team.html" class="text-sm font-bold text-brand-600 hover:text-brand-900">تیم اجرایی</a>
+                    <a href="/index.html" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition">خانه</a>
+                    <a href="/posts.html" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition">پست‌های آزاد</a>
+                    <a href="/team.html" class="text-sm font-bold text-brand-600 hover:text-brand-900">تیم اجرایی</a>
                     <a href="#" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition">لینک‌های مفید</a>
                 </nav>
             </div>
@@ -136,7 +136,7 @@
         </div>
 
         <!-- ================= TABS ================= -->
-        <div class="flex justify-center md:justify-start mb-10 overflow-x-auto no-scrollbar pb-2">
+        <div class="flex justify-start md:justify-start  mb-10 overflow-x-auto no-scrollbar pb-2">
             <div class="inline-flex bg-white border border-gray-200 p-1.5 rounded-full shadow-sm">
                 <template x-for="group in teamGroups" :key="group.id">
                     <button @click="activeTab = group.id"
