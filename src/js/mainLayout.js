@@ -13,9 +13,9 @@ async function loadPartial(id, path) {
 }
 
 async function initLayout() {
-  await loadPartial("header", "/src/partials/header.html");
-  await loadPartial("footer", "/src/partials/footer.html");
-  await loadPartial("scroll-top", "/src/partials/scroll-top.html");
+  await loadPartial("header", "/partials/header.html");
+  await loadPartial("footer", "/partials/footer.html");
+  await loadPartial("scroll-top", "/partials/scroll-top.html");
 
   initActiveLinks();
   initScrollTop();
@@ -54,6 +54,6 @@ function initScrollTop() {
   });
 }
 
-initLayout();
-
-console.log("dkfldsjsklfds");
+document.addEventListener("DOMContentLoaded", () => {
+  initLayout();
+});
