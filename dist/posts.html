@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>پست‌های آزاد | کاشان‌لاگ</title>
+    <script type="module" crossorigin src="./assets/main-DesPoRTT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-Dz1QzsyA.css">
+  </head>
+
+  <body
+    data-page="posts"
+    class="bg-gray-50 text-gray-800 antialiased selection:bg-brand-500 selection:text-white"
+    x-data="{ scrolled: false, mobileMenuOpen: false, tagsMenuOpen: false }"
+    @scroll.window="scrolled = (window.pageYOffset > 20)"
+  >
+    <!-- ================= HEADER  ================= -->
+    <div id="header" class="opacity-0 transition-opacity duration-200"></div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="pt-32 pb-24 px-4 min-h-screen" x-data="freePostsApp()">
+      <div class="max-w-7xl mx-auto">
+        <div
+          class="flex justify-between items-end mb-12 border-b border-gray-200 pb-4"
+        >
+          <h1
+            class="text-3xl md:text-4xl font-black text-gray-900 title-underline pb-2"
+          >
+            پست‌های آزاد
+          </h1>
+          <span class="text-sm text-gray-500 hidden sm:block"
+            >مقالاتی از اعضای جامعه لینوکس کاشان</span
+          >
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <template x-for="post in visiblePosts" :key="post.id">
+            <article
+              class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col h-full"
+            >
+              <a
+                :href="post.link"
+                class="relative overflow-hidden aspect-4/3 block bg-gray-100"
+              >
+                <img
+                  :src="post.image"
+                  :alt="post.title"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                />
+
+                <div
+                  class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-gray-700 shadow-sm"
+                >
+                  <span x-text="post.category"></span>
+                </div>
+              </a>
+
+              <div class="p-6 flex flex-col flex-1">
+                <div
+                  class="flex items-center justify-between text-xs text-gray-400 mb-3 font-medium"
+                >
+                  <div class="flex items-center gap-1.5">
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                      ></path>
+                    </svg>
+                    <span x-text="post.author"></span>
+                  </div>
+                  <span dir="ltr" x-text="post.date"></span>
+                </div>
+
+                <a :href="post.link">
+                  <h3
+                    class="font-bold text-lg md:text-xl text-gray-900 mb-3 line-clamp-2 group-hover:text-brand-600 transition-colors leading-tight"
+                    x-text="post.title"
+                  ></h3>
+                </a>
+
+                <p
+                  class="text-gray-600 text-sm leading-relaxed mb-6 line-clamp-3 flex-1"
+                  x-text="post.excerpt"
+                ></p>
+
+                <div
+                  class="mt-auto pt-4 border-t border-gray-50 flex items-center justify-between"
+                >
+                  <a
+                    :href="post.link"
+                    class="inline-flex items-center gap-2 text-sm font-bold text-brand-600 group-hover:text-brand-800 transition-colors"
+                  >
+                    بیشتر بخوانید
+
+                    <svg
+                      class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                      ></path>
+                    </svg>
+                  </a>
+
+                  <span
+                    class="text-[11px] text-gray-400 bg-gray-50 px-2 py-1 rounded-md"
+                    x-text="post.readTime + ' دقیقه مطالعه'"
+                  ></span>
+                </div>
+              </div>
+            </article>
+          </template>
+        </div>
+
+        <!-- ================= INFINITE SCROLLL  ================= -->
+        <div
+          x-intersect.margin.bottom.150px="loadMore()"
+          class="py-16 flex flex-col items-center justify-center w-full"
+        >
+          <div x-show="loading" class="flex flex-col items-center gap-3">
+            <svg
+              class="animate-spin h-8 w-8 text-brand-600"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+              ></circle>
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+              ></path>
+            </svg>
+            <span class="text-sm text-gray-500 font-medium"
+              >در حال دریافت مطالب بیشتر...</span
+            >
+          </div>
+
+          <div
+            x-show="!loading && visibleCount >= allPosts.length"
+            x-cloak
+            class="text-center"
+          >
+            <div
+              class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 text-gray-400 mb-3"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 13l4 4L19 7"
+                ></path>
+              </svg>
+            </div>
+            <p class="text-gray-500 text-sm font-medium">
+              به پایان لیست رسیدید.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <div id="footer" class="opacity-0"></div>
+
+    <!-- ================= SCRIPT ================= -->
+    <script>
+      function freePostsApp() {
+        return {
+          visibleCount: 6,
+          loading: false,
+
+          allPosts: [
+            {
+              id: 1,
+              title: "معرفی هیوگو",
+              excerpt:
+                "هیوگو یک استاتیک سایت جنریتور (Static Site Generator) بسیار سریع است که با زبان Go نوشته شده...",
+              author: "رضا علوی",
+              date: "۱۴۰۳/۰۲/۱۵",
+              category: "توسعه وب",
+              readTime: 5,
+              link: "/single-post.html",
+              image:
+                "https://placehold.co/600x450/1e3a8a/ffffff?text=Hugo+Intro",
+            },
+            {
+              id: 2,
+              title: "راهنمای شروع سریع داکر",
+              excerpt:
+                "در این مقاله به بررسی مفاهیم اولیه کانتینرها و نحوه راه‌اندازی سریع داکر در محیط لینوکس می‌پردازیم...",
+              author: "سارا احمدی",
+              date: "۱۴۰۳/۰۲/۱۰",
+              category: "دواپس",
+              readTime: 8,
+              link: "/single-post.html",
+              image:
+                "https://placehold.co/600x450/1e3a8a/ffffff?text=Docker+Guide",
+            },
+            {
+              id: 3,
+              title: "معرفی RustDesk به عنوان جایگزین",
+              excerpt:
+                "جایگزین آزاد برای TeamViewer و AnyDesk با امکان سلف‌هاست کردن و امنیت بالا برای سازمان‌ها...",
+              author: "علی حسینی",
+              date: "۱۴۰۳/۰۲/۰۵",
+              category: "نرم‌افزار آزاد",
+              readTime: 4,
+              link: "/single-post.html",
+              image: "https://placehold.co/600x450/1e3a8a/ffffff?text=RustDesk",
+            },
+            {
+              id: 4,
+              title: "چرا باید از لینوکس استفاده کنیم؟",
+              excerpt:
+                "دلایل منطقی و امنیتی برای مهاجرت از ویندوز به توزیع‌های مختلف گنو/لینوکس برای برنامه‌نویسان...",
+              author: "محمد کریمی",
+              date: "۱۴۰۳/۰۱/۲۸",
+              category: "لینوکس",
+              readTime: 12,
+              link: "/single-post.html",
+              image:
+                "https://placehold.co/600x450/1e3a8a/ffffff?text=Why+Linux",
+            },
+            {
+              id: 5,
+              title: "آشنایی با Git و Github",
+              excerpt:
+                "آموزش گام به گام سیستم کنترل نسخه گیت و نحوه مشارکت در پروژه‌های متن‌باز گیت‌هاب...",
+              author: "مریم نوری",
+              date: "۱۴۰۳/۰۱/۲۰",
+              category: "برنامه‌نویسی",
+              readTime: 6,
+              link: "/single-post.html",
+              image:
+                "https://placehold.co/600x450/1e3a8a/ffffff?text=Git+Tutorial",
+            },
+            {
+              id: 6,
+              title: "معرفی توزیع اوبونتو ۲۴.۰۴",
+              excerpt:
+                "بررسی ویژگی‌های جدید و تغییرات هیجان‌انگیز در آخرین نسخه پشتیبانی طولانی مدت (LTS) اوبونتو...",
+              author: "حسین اکبری",
+              date: "۱۴۰۳/۰۱/۱۵",
+              category: "اخبار لینوکس",
+              readTime: 7,
+              link: "/single-post.html",
+              image:
+                "https://placehold.co/600x450/1e3a8a/ffffff?text=Ubuntu+24.04",
+            },
+            {
+              id: 7,
+              title: "کانفیگ اولیه سرور اوبونتو",
+              excerpt:
+                "اقدامات امنیتی و ضروری پس از خرید سرور مجازی (VPS) اوبونتو برای جلوگیری از هک شدن...",
+              author: "رضا علوی",
+              date: "۱۴۰۲/۱۲/۲۵",
+              category: "امنیت",
+              readTime: 10,
+              link: "/single-post.html",
+              image:
+                "https://placehold.co/600x450/1e3a8a/ffffff?text=Server+Config",
+            },
+            {
+              id: 8,
+              title: "Vim یا Nano؟ مسئله این است!",
+              excerpt:
+                "مقایسه جامع بین دو ویرایشگر متن محبوب محیط ترمینال و راهنمای انتخاب بهترین گزینه...",
+              author: "سارا احمدی",
+              date: "۱۴۰۲/۱۲/۱۸",
+              category: "ترمینال",
+              readTime: 5,
+              link: "/single-post.html",
+              image:
+                "https://placehold.co/600x450/1e3a8a/ffffff?text=Vim+vs+Nano",
+            },
+            {
+              id: 9,
+              title: "بهینه‌سازی مصرف باتری در لینوکس",
+              excerpt:
+                "ابزارها و ترفندهایی برای افزایش عمر باتری لپ‌تاپ در هنگام استفاده از توزیع‌های گنو/لینوکس...",
+              author: "علی حسینی",
+              date: "۱۴۰۲/۱۲/۱۰",
+              category: "آموزش",
+              readTime: 6,
+              link: "/single-post.html",
+              image:
+                "https://placehold.co/600x450/1e3a8a/ffffff?text=Linux+Battery",
+            },
+          ],
+
+          get visiblePosts() {
+            return this.allPosts.slice(0, this.visibleCount);
+          },
+
+          loadMore() {
+            if (this.loading || this.visibleCount >= this.allPosts.length)
+              return;
+
+            this.loading = true;
+            setTimeout(() => {
+              this.visibleCount += 3;
+              this.loading = false;
+            }, 1000);
+          },
+        };
+      }
+    </script>
+    <div id="scroll-top"></div>
+  </body>
+</html>

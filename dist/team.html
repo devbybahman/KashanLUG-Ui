@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="fa" dir="rtl" xmlns:x-transition="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تیم اجرایی | کاشان‌لاگ</title>
+    <script type="module" crossorigin src="./assets/main-DesPoRTT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-Dz1QzsyA.css">
+  </head>
+
+  <body
+    data-page="team"
+    class="bg-gray-50 text-gray-800 antialiased selection:bg-blue-500 selection:text-white"
+    x-data="{ ...teamApp(), scrolled: false, mobileMenuOpen: false, tagsMenuOpen: false }"
+    @scroll.window="scrolled = (window.pageYOffset > 20)"
+  >
+    <!-- ================= HEADER ================= -->
+    <div id="header" class="opacity-0 transition-opacity duration-200"></div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="pt-32 pb-24 px-4 min-h-screen relative">
+      <div
+        class="absolute top-0 right-0 -z-10 w-full h-125 bg-linear-to-b from-blue-50 to-transparent opacity-50"
+      ></div>
+
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-12 md:mb-16 text-center md:text-right">
+          <h1
+            class="text-3xl md:text-4xl font-black text-gray-900 title-underline pb-2 mb-6"
+          >
+            تیم اجرایی کاشان‌لاگ
+          </h1>
+          <p
+            class="text-gray-600 leading-relaxed md:text-lg max-w-3xl mx-auto md:mx-0 text-justify md:text-right"
+          >
+            یک گروه فعال و پرانرژی که داوطلبانه برای گسترش فرهنگ متن‌باز تلاش
+            می‌کنند. با خالقان و پیش‌برندگان این مسیر آشنا شوید.
+          </p>
+        </div>
+
+        <!-- ================= TABS ================= -->
+        <div
+          class="flex justify-start md:justify-start mb-10 overflow-x-auto no-scrollbar pb-2"
+        >
+          <div
+            class="inline-flex bg-white border border-gray-200 p-1.5 rounded-full shadow-sm"
+          >
+            <template x-for="group in teamGroups" :key="group.id">
+              <button
+                @click="activeTab = group.id"
+                class="relative px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 whitespace-nowrap"
+                :class="activeTab === group.id ? ' bg-gray-300' : 'text-gray-100 hover:text-gray-800 hover:bg-gray-50'"
+              >
+                <span
+                  x-show="activeTab === group.id"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 scale-90"
+                  x-transition:enter-end="opacity-100 scale-100"
+                  class="absolute inset-0 bg-blue-600 rounded-full shadow-md -z-10"
+                ></span>
+
+                <span
+                  class="relative z-10 text-gray-900"
+                  x-text="group.title"
+                ></span>
+              </button>
+            </template>
+          </div>
+        </div>
+
+        <!-- ================= MEMBERS  ================= -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+          :key="activeTab"
+        >
+          <template
+            x-for="(member, index) in getMembersByGroup(activeTab)"
+            :key="member.id"
+          >
+            <div
+              @click="openModal(member)"
+              class="fade-in-up group cursor-pointer bg-white rounded-3xl p-6 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 relative text-center flex flex-col items-center"
+              :style="`animation-delay: ${index * 0.05}s`"
+            >
+              <div
+                x-show="member.isLead"
+                class="absolute -top-3 bg-linear-to-r from-orange-400 to-brand-accent text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-md z-10 animate-bounce-slow"
+              >
+                Core Lead
+              </div>
+
+              <div class="relative w-24 h-24 mb-4">
+                <div
+                  class="absolute inset-0 rounded-full bg-linear-to-tr from-brand-500 to-brand-accent opacity-0 group-hover:opacity-100 blur transition-opacity duration-300"
+                ></div>
+                <img
+                  :src="member.avatar"
+                  :alt="member.name"
+                  class="relative w-full h-full object-cover rounded-full border-2 border-white shadow-md z-10 group-hover:scale-105 transition-transform duration-300 bg-gray-100"
+                />
+              </div>
+
+              <h3
+                class="font-bold text-gray-900 text-lg mb-1 group-hover:text-brand-600 transition-colors"
+                x-text="member.name"
+              ></h3>
+              <p
+                class="text-xs font-medium text-gray-500 mb-4"
+                x-text="member.role"
+              ></p>
+
+              <div
+                class="mt-auto w-full py-2 bg-gray-50 text-gray-600 text-xs font-bold rounded-xl group-hover:bg-blue-50 group-hover:text-brand-600 transition-colors flex items-center justify-center gap-1"
+              >
+                مشاهده پروفایل
+                <svg
+                  class="w-3 h-3"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  ></path>
+                </svg>
+              </div>
+            </div>
+          </template>
+
+          <div
+            x-show="getMembersByGroup(activeTab).length === 0"
+            class="col-span-full py-12 text-center text-gray-400"
+          >
+            عضوی در این بخش یافت نشد.
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- =================  MODAL ================= -->
+    <div
+      x-show="modalOpen"
+      x-cloak
+      class="fixed inset-0 z-100 flex items-center justify-center p-4 sm:p-6"
+    >
+      <div
+        class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm"
+        x-show="modalOpen"
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        @click="modalOpen = false"
+      ></div>
+
+      <div
+        class="relative w-full max-w-md bg-white rounded-4xl shadow-2xl overflow-hidden flex flex-col"
+        x-show="modalOpen"
+        x-transition:enter="transition ease-out duration-300 delay-75"
+        x-transition:enter-start="opacity-0 translate-y-8 scale-95"
+        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+        x-transition:leave-end="opacity-0 translate-y-8 scale-95"
+      >
+        <button
+          @click="modalOpen = false"
+          class="absolute top-4 right-4 z-20 w-8 h-8 flex items-center justify-center bg-white/20 hover:bg-white/40 text-white backdrop-blur-md rounded-full transition-colors"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
+          </svg>
+        </button>
+
+        <div
+          class="h-32 bg-linear-to-r from-blue-600 to-blue-900 relative"
+        ></div>
+
+        <div class="px-8 pb-8 pt-0 relative text-center">
+          <div class="relative w-28 h-28 mx-auto -mt-14 mb-4">
+            <img
+              :src="activeMember?.avatar"
+              class="w-full h-full object-cover rounded-full border-4 border-white bg-white shadow-lg"
+            />
+          </div>
+
+          <h3
+            class="text-2xl font-black text-gray-900 mb-1"
+            x-text="activeMember?.name"
+          ></h3>
+          <p
+            class="text-sm font-bold text-brand-600 mb-4"
+            x-text="activeMember?.role"
+          ></p>
+
+          <p
+            class="text-sm text-gray-600 leading-relaxed mb-8 text-center"
+            x-text="activeMember?.bio"
+          ></p>
+
+          <div class="grid grid-cols-2 gap-3">
+            <template x-if="activeMember?.github">
+              <a
+                :href="activeMember?.github"
+                target="_blank"
+                class="flex items-center justify-center gap-2 py-3 px-4 bg-gray-50 hover:bg-gray-900 hover:text-white text-gray-700 rounded-xl font-medium text-sm transition-all ease-in-out duration-500 delay-75 group"
+              >
+                <svg
+                  class="w-5 h-5 group-hover:text-white ease-in-out duration-500 delay-75"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.379.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.418 22 12c0-5.523-4.477-10-10-10z"
+                  ></path>
+                </svg>
+                گیت‌هاب
+              </a>
+            </template>
+
+            <template x-if="activeMember?.linkedin">
+              <a
+                :href="activeMember?.linkedin"
+                target="_blank"
+                class="flex items-center justify-center gap-2 py-3 px-4 bg-gray-50 hover:bg-[#0077b5] hover:text-white text-gray-700 rounded-xl font-medium text-sm transition-all ease-in-out duration-500 delay-75 group"
+              >
+                <svg
+                  class="w-5 h-5 group-hover:text-white ease-in-out duration-500 delay-75"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                  />
+                </svg>
+                لینکدین
+              </a>
+            </template>
+
+            <template x-if="activeMember?.website">
+              <a
+                :href="activeMember?.website"
+                target="_blank"
+                class="flex items-center justify-center gap-2 py-3 px-4 bg-gray-50 hover:bg-blue-600 hover:text-white text-gray-700 rounded-xl font-medium text-sm transition-all ease-in-out duration-500 delay-75 col-span-2 group"
+              >
+                <svg
+                  class="w-5 h-5 group-hover:text-white ease-in-out duration-500 delay-75"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+                  ></path>
+                </svg>
+                وب‌سایت شخصی
+              </a>
+            </template>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <div id="footer" class="opacity-0"></div>
+
+    <!-- SCROLL TO TOP BALA -->
+    <div id="scroll-top"></div>
+
+    <script>
+      function teamApp() {
+        return {
+          scrolled: false,
+          mobileMenuOpen: false,
+          modalOpen: false,
+          activeMember: null,
+
+          activeTab: "core",
+
+          teamGroups: [
+            { id: "core", title: "راهبران و هسته مرکزی" },
+            { id: "web", title: "توسعه و زیرساخت" },
+            { id: "events", title: "رویداد و شبکه‌های اجتماعی" },
+          ],
+
+          members: [
+            // Core
+            {
+              id: 1,
+              name: "DevByBahman",
+              role: "توسعه‌دهنده ارشد و هم‌بنیان‌گذار",
+              group: "core",
+              isLead: true,
+              avatar: "https://avatars.githubusercontent.com/u/175256988?v=4",
+              bio: " توسعه‌دهنده دات‌نت. عاشق دنیای متن‌باز.",
+              github: "https://github.com/DevByBahman",
+              linkedin: "https://linkedin.com/in/DevByBahman",
+              website: "https://devbybahman.com",
+            },
+            {
+              id: 2,
+              name: "Solitudeofme",
+              role: "توسعه‌دهنده ارشد و هم‌بنیان‌گذار",
+              group: "core",
+              isLead: true,
+              avatar: "https://avatars.githubusercontent.com/u/174959522?v=4",
+              bio: "خفن ترین مهندس فرانت.",
+              github: "https://github.com/solitudeofme",
+              linkedin: "https://linkedin.com/in/solitudeofme",
+              website: "https://solitudeofme.com",
+            },
+
+            // Web
+            {
+              id: 3,
+              name: "سارا احمدی",
+              role: "توسعه‌دهنده فرانت‌اند",
+              group: "web",
+              isLead: false,
+              avatar: "https://placehold.co/400?text=Sara",
+              bio: "علاقه‌مند به رابط کاربری و خلق تجربه‌های بصری جذاب.",
+              github: "#",
+            },
+            {
+              id: 4,
+              name: "محمد کریمی",
+              role: "مدیر زیرساخت (DevOps)",
+              group: "web",
+              isLead: false,
+              avatar: "https://placehold.co/400?text=Mohammad",
+              bio: "متخصص کانتینرها، داکر و امنیت سرورهای لینوکسی.",
+              linkedin: "#",
+            },
+
+            // Events
+            {
+              id: 5,
+              name: "زهرا کاظمی",
+              role: "مدیر شبکه‌های اجتماعی",
+              group: "events",
+              isLead: false,
+              avatar: "https://placehold.co/400?text=Zahra",
+              bio: "مسئول ارتباط با مخاطبین و اطلاع‌رسانی رویدادها.",
+              linkedin: "#",
+            },
+          ],
+
+          getMembersByGroup(groupId) {
+            return this.members.filter((m) => m.group === groupId);
+          },
+
+          openModal(member) {
+            this.activeMember = member;
+            this.modalOpen = true;
+          },
+        };
+      }
+    </script>
+  </body>
+</html>
