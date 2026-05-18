@@ -47,7 +47,7 @@
             <template x-for="group in teamGroups" :key="group.id">
               <button
                 @click="activeTab = group.id"
-                class="relative px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 whitespace-nowrap"
+                class="relative px-6 py-2.5 cursor-pointer rounded-full text-sm font-bold transition-all duration-300 whitespace-nowrap"
                 :class="activeTab === group.id ? ' bg-gray-300' : 'text-gray-100 hover:text-gray-800 hover:bg-gray-50'"
               >
                 <span

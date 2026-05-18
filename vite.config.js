@@ -9,7 +9,7 @@ export default defineConfig({
         main: resolve(__dirname, "index.html"),
         posts: resolve(__dirname, "posts.html"),
         team: resolve(__dirname, "team.html"),
-        team: resolve(__dirname, "single-post.html"),
+        post: resolve(__dirname, "single-post.html"),
       },
     },
   },
