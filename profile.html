@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="fa" dir="rtl" xmlns:wire="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>پروفایل من | کاشان‌لاگ</title>
+    <script type="module" src="/main.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        .ts-control { border-radius: 0.75rem !important; border: 1px solid #d1d5db !important; padding: 12px 16px !important; background: transparent !important; font-family: inherit; }
+        .ts-control.focus { border-color: #f97316 !important; box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1) !important; }
+        .dark .ts-control { border-color: #374151 !important; color: white !important; }
+        .dark .ts-control input { color: white !important; }
+        .dark .ts-dropdown { background: #1f2937 !important; border-color: #374151 !important; color: white !important; }
+        .dark .ts-control .item { background: #1e3a8a !important; color: #bfdbfe !important; border-color: #1e40af !important; border-radius: 6px !important; padding: 2px 8px !important; }
+        [x-cloak] { display: none !important; }
+    </style>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: { brand: { accent: '#f97316' } } } }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 antialiased custom-scrollbar" x-data="profileApp()" x-init="initApp()">
+
+<div class="flex h-screen overflow-hidden">
+
+    <div class="relative flex flex-col flex-1 overflow-x-hidden overflow-y-auto custom-scrollbar">
+
+        <main class="p-4 mx-auto max-w-6xl md:p-6 w-full">
+
+            <div class="flex items-center justify-between pb-6">
+                <h2 class="text-2xl font-black text-gray-800 dark:text-white">پروفایل و رزومه من</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-3xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm text-center relative overflow-hidden">
+
+                        <div class="relative w-28 h-28 mx-auto bg-gray-100 rounded-full border-4 border-white shadow-md dark:border-gray-700 group overflow-hidden">
+                            <img :src="form.avatarPreview || 'https://placehold.co/400x400/e2e8f0/475569?text=profile'" class="w-full h-full object-cover transition duration-300 group-hover:blur-sm">
+
+                            <label class="absolute inset-0 flex flex-col items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                                <svg class="w-6 h-6 text-white mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                <span class="text-[10px] text-white font-bold">تغییر عکس</span>
+                                <input type="file" class="hidden" accept="image/*" @change="handleAvatarUpload($event)">
+                            </label>
+                        </div>
+
+                        <h3 class="mt-4 font-bold text-lg text-gray-900 dark:text-white" x-text="form.name || 'نام شما'"></h3>
+                        <p class="text-xs text-gray-500  mt-1 dark:text-gray-400" x-text="form.specialization || 'تخصص شما'"></p>
+
+                        <div id="result-section" class="mt-6 pt-6 border-t border-gray-100 dark:border-gray-700">
+                            <template x-if="!isProfileComplete">
+                                <div  class="text-sm text-gray-400 dark:text-gray-500 border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-2xl p-6">
+                                    <svg class="w-8 h-8 mx-auto mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                                    برای دریافت QR Code اختصاصی، فرم را تکمیل و ذخیره کنید.
+                                </div>
+                            </template>
+
+                            <template x-if="isProfileComplete">
+                                <div  class="flex flex-col items-center animate-[fadeInUp_0.5s_ease-out]">
+                                    <span class="text-xs font-bold text-green-500 mb-3 bg-green-50 px-3 py-1 rounded-full dark:bg-green-900/20">رزومه شما آماده است</span>
+
+                                    <div id="qrcode" class="p-3 bg-white rounded-xl shadow-sm border border-gray-200 inline-block mb-4"></div>
+
+                                    <div class="w-full flex items-center justify-between bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 p-2">
+                                        <span class="text-xs font-mono text-gray-500 truncate w-32 dir-ltr" x-text="publicUrl"></span>
+                                        <button @click="copyLink()" class="text-brand-accent hover:text-orange-600 font-bold text-xs px-2 transition-colors">کپی لینک</button>
+                                    </div>
+                                    <a :href="publicUrl" target="_blank" class="mt-3 text-xs font-bold text-blue-600 hover:text-blue-800 hover:underline dark:text-blue-400">مشاهده کارت ویزیت دیجیتال من &larr;</a>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="lg:col-span-8">
+                    <form @submit.prevent="saveProfile" class="space-y-6">
+
+
+                        <div class="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 shadow-sm">
+                            <h4 class="font-bold text-gray-800 dark:text-white mb-6 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                                اطلاعات پایه
+                            </h4>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">نام و نام خانوادگی</label>
+                                    <input type="text" x-model="form.name"  class="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm focus:border-brand-accent focus:bg-white focus:ring-0 dark:bg-gray-900 dark:border-gray-700 dark:text-white transition">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">عنوان تخصص   </label>
+                                    <input type="text" x-model="form.specialization"  class="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm focus:border-brand-accent focus:bg-white focus:ring-0 dark:bg-gray-900 dark:border-gray-700 dark:text-white transition" placeholder="مثلا: توسعه دهنده ارشد دات‌نت">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">ایمیل</label>
+                                    <input type="email" dir="ltr" x-model="form.email" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm focus:border-brand-accent focus:bg-white focus:ring-0 dark:bg-gray-900 dark:border-gray-700 dark:text-white transition" placeholder="example@email.com">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">درباره من (Bio)</label>
+                                    <textarea x-model="form.bio" rows="3" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm focus:border-brand-accent focus:bg-white focus:ring-0 dark:bg-gray-900 dark:border-gray-700 dark:text-white transition resize-none custom-scrollbar" placeholder="خلاصه‌ای از تجربه و علاقه خود بنویسید..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 shadow-sm">
+                            <h4 class="font-bold text-gray-800 dark:text-white mb-6 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                                حوزه‌های تخصص (Skills)
+                            </h4>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 mb-2 uppercase tracking-widest">تگ‌های مهارتی خود را وارد کنید</label>
+                                <div wire:ignore>
+                                    <select id="skills-select" multiple placeholder="تایپ کنید و اینتر بزنید..." class="w-full" x-model="form.skills">
+                                        <option value="JavaScript">JavaScript</option>
+                                        <option value="Python">Python</option>
+                                        <option value="CSharp">CSharp</option>
+                                        <option value="TypeScript">TypeScript</option>
+                                        <option value="CPP">CPP</option>
+                                        <option value="Go">Go</option>
+                                        <option value="Rust">Rust</option>
+                                        <option value="PHP">PHP</option>
+                                        <option value="Kotlin">Kotlin</option>
+                                        <option value="DotNet">DotNet</option>
+                                        <option value="React">React</option>
+                                        <option value="Angular">Angular</option>
+                                        <option value="Vue.js">Vue.js</option>
+                                        <option value="Node.js">Node.js</option>
+                                        <option value="ASPNetCore">ASPNetCore</option>
+                                        <option value="Django">Django</option>
+                                        <option value="Laravel">Laravel</option>
+                                        <option value="Flutter">Flutter</option>
+                                        <option value="Kubernetes">Kubernetes</option>
+                                        <option value="Docker">Docker</option>
+                                        <option value="PostgreSQL">PostgreSQL</option>
+                                        <option value="MSSQLServer">MSSQLServer</option>
+                                        <option value="MongoDB">MongoDB</option>
+                                        <option value="SoftwareEngineering">SoftwareEngineering</option>
+                                        <option value="WebDevelopment">WebDevelopment</option>
+                                        <option value="MobileDevelopment">MobileDevelopment</option>
+                                        <option value="BackendDevelopment">BackendDevelopment</option>
+                                        <option value="FrontendDevelopment">FrontendDevelopment</option>
+                                        <option value="ArtificialIntelligence">ArtificialIntelligence</option>
+                                        <option value="MachineLearning">MachineLearning</option>
+                                        <option value="DataScience">DataScience</option>
+                                        <option value="CyberSecurity">CyberSecurity</option>
+                                        <option value="CloudComputing">CloudComputing</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <!--Exprience -->
+                        <div class="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 shadow-sm">
+                            <h4 class="font-bold text-gray-800 dark:text-white mb-6 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                سوابق کاری و تجربیات
+                            </h4>
+
+                            <div class="space-y-4">
+                                <template x-for="(exp, index) in form.experience" :key="index">
+                                    <div class="relative p-5 border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50 rounded-2xl group transition-all focus-within:border-brand-accent">
+
+                                        <button type="button" @click="removeExperience(index)" class="absolute top-4 left-4 text-red-500 hover:text-white hover:bg-red-500 transition-colors p-1.5 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm z-10">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                        </button>
+
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="block text-xs font-bold text-gray-500 mb-1.5 dark:text-gray-400">سمت / نقش</label>
+                                                <input type="text" x-model="exp.role" class="w-full rounded-xl border-gray-300 bg-white px-3 py-2 text-sm focus:border-brand-accent focus:ring-0 dark:bg-gray-800 dark:border-gray-700 dark:text-white" placeholder="مثلا: توسعه‌دهنده ارشد">
+                                            </div>
+                                            <div class="pr-8 md:pr-0">
+                                                <label class="block text-xs font-bold text-gray-500 mb-1.5 dark:text-gray-400">شرکت / مجموعه</label>
+                                                <input type="text" x-model="exp.company" class="w-full rounded-xl border-gray-300 bg-white px-3 py-2 text-sm focus:border-brand-accent focus:ring-0 dark:bg-gray-800 dark:border-gray-700 dark:text-white" placeholder="مثلا: کاشان‌لاگ">
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-bold text-gray-500 mb-1.5 dark:text-gray-400">از سال</label>
+                                                <input type="number" x-model="exp.from" class="w-full rounded-xl border-gray-300 bg-white px-3 py-2 text-sm focus:border-brand-accent focus:ring-0 dark:bg-gray-800 dark:border-gray-700 dark:text-white" placeholder="1399">
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-bold text-gray-500 mb-1.5 dark:text-gray-400">تا سال (خالی = تاکنون)</label>
+                                                <input type="number" x-model="exp.to" class="w-full rounded-xl border-gray-300 bg-white px-3 py-2 text-sm focus:border-brand-accent focus:ring-0 dark:bg-gray-800 dark:border-gray-700 dark:text-white" placeholder="1402">
+                                            </div>
+                                            <div class="md:col-span-2">
+                                                <label class="block text-xs font-bold text-gray-500 mb-1.5 dark:text-gray-400">توضیحات و دستاوردها</label>
+                                                <textarea x-model="exp.desc" rows="2" class="w-full rounded-xl border-gray-300 bg-white px-3 py-2 text-sm focus:border-brand-accent focus:ring-0 dark:bg-gray-800 dark:border-gray-700 dark:text-white resize-none custom-scrollbar" placeholder="شرح وظایف..."></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <button type="button" @click="addExperience()" class="w-full py-3.5 border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-2xl text-gray-500 dark:text-gray-400 font-bold text-sm hover:border-brand-accent hover:text-brand-accent dark:hover:border-brand-accent dark:hover:text-brand-accent transition-colors flex items-center justify-center gap-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                                    افزودن سابقه کاری جدید
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 shadow-sm">
+                            <h4 class="font-bold text-gray-800 dark:text-white mb-6 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                                لینک‌های ارتباطی
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.379.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.418 22 12c0-5.523-4.477-10-10-10z"></path></svg></span>
+                                    <input type="text" x-model="form.github" class="w-full rounded-xl border-gray-300 bg-gray-50 pr-4 pl-10 py-3 text-sm focus:border-brand-accent dir-ltr font-mono dark:bg-gray-900 dark:border-gray-700 dark:text-white" placeholder="github.com/username">
+                                </div>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>
+                                    <input type="text" x-model="form.linkedin" class="w-full rounded-xl border-gray-300 bg-gray-50 pr-4 pl-10 py-3 text-sm focus:border-brand-accent dir-ltr font-mono dark:bg-gray-900 dark:border-gray-700 dark:text-white" placeholder="linkedin.com/in/username">
+                                </div>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg></span>
+                                    <input type="text" x-model="form.telegram" class="w-full rounded-xl border-gray-300 bg-gray-50 pr-4 pl-10 py-3 text-sm focus:border-brand-accent dir-ltr font-mono dark:bg-gray-900 dark:border-gray-700 dark:text-white" placeholder="t.me/username">
+                                </div>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg></span>
+                                    <input type="text" x-model="form.website" class="w-full rounded-xl border-gray-300 bg-gray-50 pr-4 pl-10 py-3 text-sm focus:border-brand-accent dir-ltr font-mono dark:bg-gray-900 dark:border-gray-700 dark:text-white" placeholder="https://mywebsite.com">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-4 pb-10">
+                            <button type="submit" class="w-full sm:w-auto px-10 py-3.5 bg-gray-900 hover:bg-black text-white rounded-xl font-bold tracking-wide shadow-xl shadow-gray-900/20 transition-transform active:scale-95 dark:bg-brand-accent dark:hover:bg-orange-600 dark:shadow-brand-accent/20">
+
+                                <span x-show="!isSaving">   ذخیره و تولید رزومه من</span>
+                                <span x-show="isSaving">در حال ذخیره...</span>
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<script>
+    function profileApp() {
+        return {
+            isProfileComplete: false,
+            publicUrl: '',
+            isSaving: false,
+            isLoading: true,
+            profileId: null,
+
+            form: {
+                avatarPreview: null,
+                name: '',
+                profileAccessToken: '',
+                email: '',
+                specialization: '',
+                bio: '',
+                skills: [],
+                github: '', linkedin: '', telegram: '', website: '',
+                experience: [],
+            },
+
+            async initApp() {
+                if (window.TomSelect) {
+                    this.tomSelect = new TomSelect('#skills-select', {
+                        plugins: ['remove_button'],
+                        create: true,
+                        placeholder: 'تخصص‌های خود را تایپ کنید...',
+                    });
+                }
+                await this.loadProfile();
+            },
+
+            async loadProfile() {
+                try {
+                    this.isLoading = true;
+                    const token = localStorage.getItem('token');
+
+                    const res = await fetch('http://localhost:5136/profile', {
+                        headers: { 'Authorization': 'Bearer ' + token }
+                    });
+
+               if (res.status === 401) { window.location.href = '/login.html'; return; }
+
+
+
+                    if (!res.ok) throw new Error('خطا در دریافت پروفایل');
+
+                    const data = await res.json();
+                    this.profileId = data.id;
+
+                    this.form.profileAccessToken          = data.profileAccessToken ?? '';
+                    this.form.name          = data.name ?? '';
+                    this.form.specialization          = data.specialization ?? '';
+                    this.form.email         = data.email ?? '';
+                    this.form.bio           = data.desc ?? '';
+                    this.form.avatarPreview = data.profilePhoto ?? null;
+                    if (data.tags) {
+                        this.form.skills = typeof data.tags === 'string'
+                            ? data.tags.split(',').filter(Boolean)
+                            : data.tags;
+                        if (this.tomSelect) {
+                            this.form.skills.forEach(skill => {
+                                this.tomSelect.addOption({ value: skill, text: skill });
+                                this.tomSelect.addItem(skill, true);
+                            });
+                        }
+                    }
+
+                    // Links
+                    if (data.links) {
+                        const urls = data.links.split(',').filter(Boolean);
+                        urls.forEach(url => {
+                            const u = url.trim();
+                            if (u.includes('github.com'))   this.form.github   = u;
+                            if (u.includes('linkedin.com')) this.form.linkedin = u;
+                            if (u.includes('t.me'))         this.form.telegram = u;
+                            if (u.includes('x.com') || u.includes('twitter.com')) this.form.x = u;
+                            else if (!u.includes('github.com') && !u.includes('linkedin.com') &&
+                                !u.includes('t.me') && !u.includes('x.com')) {
+                                this.form.website = u;
+                            }
+                        });
+                    }
+
+                    // Experiences
+                    if (data.expriences?.length) {
+                        this.form.experience = data.expriences.map(e => ({
+                            id:      e.id,
+                            role:    e.title,
+                            company: e.companyName,
+                            desc:    e.desc,
+                            from:    e.from,
+                            to:      e.to,
+                        }));
+                    }
+
+                    if (data.profileAccessToken) {
+                        const slug = data.profileAccessToken.toLowerCase().replace(/\s+/g, '-');
+                        this.publicUrl = window.location.origin + '/resume.html?u=' + slug;
+                        this.isProfileComplete = true;
+                        this.$nextTick(() => this.renderQR());
+                    }
+
+                } catch (err) {
+                    console.error(err);
+                } finally {
+                    this.isLoading = false;
+                }
+            },
+
+            async saveProfile() {
+                if (!confirm('آیا از تکمیل اطلاعات اطمینان دارید؟')) return;
+                if (this.tomSelect) {
+                    this.form.skills = this.tomSelect.getValue();
+                }
+                const payload = {
+                    name:         this.form.name,
+                    specialization:         this.form.specialization,
+                    email:        this.form.email,
+                    desc:         this.form.bio,
+                    profilePhoto: this.form.avatarPreview,
+
+                        tags: this.form.skills,
+
+                    links: [
+                        this.form.github,
+                        this.form.linkedin,
+                        this.form.telegram,
+                        this.form.website,
+                    ].filter(Boolean),
+
+                    expriences: this.form.experience.map(e => ({
+                        id: e.id || null,
+                        companyName: e.company,
+                        title:       e.role,
+                        desc:        e.desc,
+                        from:        parseInt(e.from) || 0,
+                        to:          parseInt(e.to)   || 0,
+                    })),
+                };
+
+                try {
+                    this.isSaving = true;
+                    const token = localStorage.getItem('token');
+
+                    const res = await fetch('http://localhost:5136/profile', {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer ' + localStorage.getItem('token')
+                        },
+                        body: JSON.stringify(payload),
+                    });
+
+                    if (res.status === 401) { window.location.href = '/login.html'; return; }
+                    if (!res.ok) throw new Error(`خطای سرور: ${res.status}`);
+
+                    const slug = this.form.profileAccessToken.toLowerCase().replace(/\s+/g, '-');
+                    this.publicUrl = window.location.origin + '/resume.html?u=' + slug;
+                    this.isProfileComplete = true;
+
+                    this.$nextTick(() => {
+                        this.renderQR();
+                        document.getElementById('result-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+
+                } catch (err) {
+                    alert('خطا در ذخیره‌سازی: ' + err.message);
+                } finally {
+                    this.isSaving = false;
+                }
+            },
+
+            renderQR() {
+                const qrContainer = document.getElementById('qrcode');
+                if (!qrContainer) return;
+                qrContainer.innerHTML = '';
+                new QRCode(qrContainer, {
+                    text: this.publicUrl,
+                    width: 140, height: 140,
+                    colorDark:  document.documentElement.classList.contains('dark') ? '#ffffff' : '#111827',
+                    colorLight: document.documentElement.classList.contains('dark') ? '#1f2937' : '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.H,
+                });
+            },
+
+            addExperience() {
+                this.form.experience.push({ id: null, role: '', company: '', desc: '', from: '', to: '' });
+            },
+
+            removeExperience(index) {
+                if (confirm('آیا از حذف این سابقه اطمینان دارید؟')) {
+                    this.form.experience.splice(index, 1);
+                }
+            },
+
+            handleAvatarUpload(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+                const canvas = document.createElement('canvas');
+                const img = new Image();
+                img.onload = () => {
+                    canvas.width = 300;
+                    canvas.height = 300;
+                    canvas.getContext('2d').drawImage(img, 0, 0, 300, 300);
+                    this.form.avatarPreview = canvas.toDataURL('image/jpeg', 0.7);
+                };
+                img.src = URL.createObjectURL(file);
+            },
+
+            copyLink() {
+                navigator.clipboard.writeText(this.publicUrl);
+                alert('لینک کپی شد!');
+            }
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="fa" dir="rtl" xmlns:x-transition="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>کاشان‌لاگ | گروه کاربران لینوکس کاشان</title>
+    <script type="module" crossorigin src="./assets/main-CKLr9-kJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-1E83eZO7.css">
+  </head>
+
+  <body
+    data-page="home"
+    class="bg-gray-50 text-gray-800 antialiased selection:bg-brand-500 selection:text-white"
+    x-data="{
+          scrolled: false,
+          mobileMenuOpen: false,
+          tagsMenuOpen: false
+      }"
+    @scroll.window="scrolled = (window.pageYOffset > 20)"
+  >
+    <!-- ================= HEADER ================= -->
+    <div id="header" class="opacity-0 transition-opacity duration-200"></div>
+
+    <!-- ================= MAIN ================= -->
+    <main class="pt-18 pb-16 px-4 relative overflow-hidden">
+      <div class="absolute inset-0 -z-10 opacity-5">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern
+              id="grid"
+              width="40"
+              height="40"
+              patternUnits="userSpaceOnUse"
+            >
+              <path
+                d="M 40 0 L 0 0 0 40"
+                fill="none"
+                stroke="black"
+                stroke-width="1"
+              />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid)" />
+        </svg>
+      </div>
+
+      <div class="max-w-4xl mx-auto text-center">
+        <div
+          class="w-32 h-32 md:w-40 md:h-40 mx-auto bg-transparent rounded-3xl flex flex-col items-center justify-center text-white mb-10 hover:rotate-0 hover:scale-105 transition-all duration-300"
+        >
+          <svg
+            class="w-12 h-12 md:w-16 md:h-16 text-orange-500 mb-1"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+            ></path>
+          </svg>
+          <span class="font-bold text-black text-sm">KashanLUG</span>
+        </div>
+
+        <h1
+          class="text-4xl md:text-6xl font-black text-gray-900 mb-4 leading-[150%] tracking-tight"
+        >
+          گروه کاربران <span class="text-gradient">لینوکس</span> کاشان
+        </h1>
+        <h2 class="text-lg md:text-xl text-gray-500 mb-8 font-light">
+          (Kashan Linux Users Group)
+        </h2>
+
+        <!-- ================= TERMINAL ================= -->
+        <div
+          dir="ltr"
+          class="max-w-2xl mx-auto mb-10 text-left bg-[#1e1e1e] rounded-xl overflow-hidden shadow-2xl border border-gray-800"
+          x-data="{ text1: '', full1: 'sudo apt-get update && sudo apt-get install knowledge', full2: 'Welcome to KashanLUG! Open Source Community.', showSecond: false }"
+          x-init="
+       let i = 0;
+       let timer = setInterval(() => {
+         text1 += full1[i]; i++;
+         if(i >= full1.length) {
+           clearInterval(timer);
+           setTimeout(() => { showSecond = true; }, 800);
+         }
+       }, 50);
+     "
+        >
+          <div
+            class="flex items-center px-4 py-2 bg-[#2d2d2d] gap-2 border-b border-black/50"
+          >
+            <span class="text-gray-400 text-xs font-mono"
+              >bash - kashanlug@server:~</span
+            >
+            <div class="ml-auto flex items-center gap-2">
+              <div class="w-3 h-3 rounded-full bg-red-500"></div>
+              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+              <div class="w-3 h-3 rounded-full bg-green-500"></div>
+            </div>
+          </div>
+
+          <div
+            class="p-5 font-mono text-sm sm:text-base text-gray-300 h-16 flex flex-col justify-center"
+          >
+            <div class="flex items-center flex-row">
+              <span class="text-green-400 whitespace-nowrap"
+                >user@kashanlug:~$&nbsp;</span
+              >
+              <span x-text="text1" class="whitespace-nowrap"></span>
+              <span
+                x-show="!showSecond"
+                class="inline-block w-2 h-4 bg-gray-300 animate-pulse"
+              ></span>
+            </div>
+
+            <div
+              x-show="showSecond"
+              class="mt-2 text-white font-bold flex items-center gap-1"
+              x-transition.opacity.duration.500ms
+            >
+              <span x-text="full2"></span>
+              <span> > </span>
+              <span
+                class="inline-block w-2 h-4 bg-gray-300 animate-pulse"
+              ></span>
+            </div>
+          </div>
+        </div>
+
+        <p
+          class="text-gray-600 leading-loose md:text-lg text-justify md:text-center px-4 max-w-3xl mx-auto"
+        >
+          به کاشان‌لاگ خوش آمدید :) لاگ به معنی گروه کاربران گنو/لینوکس است و از
+          افراد مختلف که به منظور تبادل اطلاعات در حوزه‌ی نرم‌افزارهای آزاد و
+          متن‌باز دور هم جمع می‌شوند، تشکیل شده است. اگر تمایل دارید دانش خود را
+          با دیگران به اشتراک بگذارید یا کنجکاوید، با ما همراه شوید. شرکت در
+          جلسات برای عموم آزاد و رایگان است.
+        </p>
+
+        <div class="mt-10 flex flex-wrap justify-center gap-4">
+          <a
+            href="#"
+            class="w-full sm:w-auto bg-brand-600 text-white px-8 py-3.5 rounded-xl font-bold shadow-lg shadow-brand-600/30 hover:bg-brand-700 hover:-translate-y-1 transition-all"
+            >عضویت در گروه</a
+          >
+          <a
+            href="#"
+            class="w-full sm:w-auto bg-white text-gray-700 border border-gray-200 px-8 py-3.5 rounded-xl font-bold shadow-sm hover:bg-gray-50 hover:-translate-y-1 transition-all flex items-center justify-center gap-2"
+          >
+            <svg
+              class="w-5 h-5 text-brand-500"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
+              />
+            </svg>
+            گروه تلگرام
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= CARDS SECTION ================= -->
+    <section
+      class="max-w-6xl mx-auto px-4 pb-24 border-t border-gray-200 pt-16 mt-8 relative z-10"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div
+          class="bg-white rounded-4xl p-8 shadow-sm border border-gray-100 hover:shadow-2xl hover:shadow-brand-500/10 hover:-translate-y-1 transition-all duration-300"
+        >
+          <div class="flex items-center justify-between mb-8">
+            <h3 class="text-2xl font-bold text-gray-800">آخرین نشست</h3>
+            <span
+              class="bg-orange-100 text-orange-600 px-4 py-1.5 rounded-full text-sm font-bold"
+              >نشست ۲۳۶</span
+            >
+          </div>
+
+          <div
+            class="w-full aspect-video md:aspect-4/3 rounded-2xl overflow-hidden bg-gray-100 mb-6 group cursor-pointer relative"
+          >
+            <img
+              src="https://placehold.co/800x600/1e3a8a/ffffff?text=KashanLUG+Next+Event"
+              alt="پوستر نشست"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
+            />
+            <div
+              class="absolute inset-0 bg-brand-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+            >
+              <span
+                class="text-white font-bold bg-white/20 backdrop-blur-md px-6 py-3 rounded-xl shadow-lg border border-white/30"
+                >مشاهده جزئیات نشست</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="space-y-3 bg-gray-50 p-5 rounded-2xl border border-gray-100"
+          >
+            <h4 class="font-bold text-gray-900 text-lg">
+              آشنایی با داکر و کانتینرها (Docker & Containers)
+            </h4>
+            <p
+              class="text-sm text-gray-600 flex items-center gap-2 font-medium"
+            >
+              <svg
+                class="w-5 h-5 text-orange-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                ></path>
+              </svg>
+              سه‌شنبه ۲۵ اردیبهشت ۱۴۰۳ - ساعت ۱۷:۳۰
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="bg-white rounded-4xl p-8 shadow-sm border border-gray-100 hover:shadow-2xl hover:shadow-brand-500/10 hover:-translate-y-1 transition-all duration-300 flex flex-col"
+        >
+          <div class="flex items-center justify-between mb-8">
+            <h3 class="text-2xl font-bold text-gray-800">محل برگزاری</h3>
+            <a
+              href="#"
+              class="bg-brand-50 text-brand-600 px-4 py-1.5 rounded-full text-sm font-bold hover:bg-brand-100 transition flex items-center gap-2"
+            >
+              مسیریابی (Map)
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                ></path>
+              </svg>
+            </a>
+          </div>
+
+          <div
+            class="flex-1 bg-gray-50 rounded-2xl border border-gray-100 p-6 flex flex-col justify-center items-center text-center relative overflow-hidden group"
+          >
+            <div
+              class="w-24 h-24 bg-white rounded-full shadow-lg flex items-center justify-center mb-6 z-10 group-hover:scale-110 transition-transform duration-300"
+            >
+              <svg
+                class="w-12 h-12 text-red-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                ></path>
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                ></path>
+              </svg>
+            </div>
+
+            <h4 class="font-bold text-gray-900 text-lg mb-2 z-10">
+              دانشگاه کاشان
+            </h4>
+            <p
+              class="text-sm text-gray-600 leading-relaxed font-medium max-w-sm z-10"
+            >
+              بلوار قطب راوندی، دانشکده مهندسی،<br />طبقه دوم، سالن کنفرانس
+            </p>
+
+            <svg
+              class="absolute inset-0 w-full h-full text-gray-200 opacity-50 pointer-events-none"
+              fill="none"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+            >
+              <path
+                stroke="currentColor"
+                stroke-width="0.5"
+                d="M0,20 Q40,30 60,10 T100,50 M0,50 Q30,70 70,40 T100,80 M20,0 L30,100 M70,0 L60,100 M40,20 L50,80"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <div id="footer" class="opacity-0"></div>
+
+    <!-- SCROLL TO BALA -->
+    <div id="scroll-top"></div>
+  </body>
+</html>
