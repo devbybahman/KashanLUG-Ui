@@ -26,6 +26,8 @@
     "@fontsource/vt323": "^5.2.7",
     "alpinejs": "^3.15.12",
     "fontsource-vt323": "^4.0.0",
-    "swiper": "^12.1.4"
+    "qrcode": "^1.5.4",
+    "swiper": "^12.1.4",
+    "tom-select": "^2.6.1"
   }
 }
