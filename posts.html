@@ -28,8 +28,8 @@
             پست‌های آزاد
           </h1>
           <span class="text-sm text-gray-500 hidden sm:block"
-            >مقالاتی از اعضای جامعه لینوکس کاشان</span
-          >
+            >مقالاتی از اعضای جامعه لینوکس
+          </span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -44,7 +44,7 @@
                 <img
                   :src="post.image"
                   :alt="post.title"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                  class="w-full h-full object-fill group-hover:scale-105 transition-transform duration-500 ease-out"
                 />
 
                 <div
@@ -197,119 +197,40 @@
           allPosts: [
             {
               id: 1,
-              title: "معرفی هیوگو",
+              title:
+                "زبان برنامه‌نویسی Zig؛ رقیب مدرن C یا آینده برنامه‌نویسی سیستمی؟",
               excerpt:
-                "هیوگو یک استاتیک سایت جنریتور (Static Site Generator) بسیار سریع است که با زبان Go نوشته شده...",
-              author: "رضا علوی",
-              date: "۱۴۰۳/۰۲/۱۵",
-              category: "توسعه وب",
-              readTime: 5,
-              link: "./single-post.html",
-              image:
-                "https://placehold.co/600x450/1e3a8a/ffffff?text=Hugo+Intro",
+                "هر چند سال یک بار یک زبان برنامه‌نویسی جدید سر و صدا می‌کند و طرفدارانش ادعا می‌کنند قرار است دنیای توسعه نرم‌افزار را متحول کند...",
+              author: "امیرحسین مبینی",
+              date: "۱۴۰۵/۳/۲۰",
+              category: "زبان برنامه‌نویسی",
+              readTime: 7,
+              link: "./post-1.html",
+              image: "../public/assets/images/Zig.webp",
             },
             {
               id: 2,
-              title: "راهنمای شروع سریع داکر",
+              title: "نظریه CAP؛ سازگاری، دسترس‌پذیری یا تحمل پارتیشن؟",
               excerpt:
-                "در این مقاله به بررسی مفاهیم اولیه کانتینرها و نحوه راه‌اندازی سریع داکر در محیط لینوکس می‌پردازیم...",
-              author: "سارا احمدی",
-              date: "۱۴۰۳/۰۲/۱۰",
-              category: "دواپس",
-              readTime: 8,
-              link: "/single-post.html",
-              image:
-                "https://placehold.co/600x450/1e3a8a/ffffff?text=Docker+Guide",
+                "یکی از مهم‌ترین مفاهیم در دنیای سیستم‌های توزیع‌شده، نظریه CAP است. این نظریه توضیح می‌دهد که یک سیستم توزیع‌شده نمی‌تواند...",
+              author: "امیرحسین مبینی",
+              date: "۱۴۰۵/۳/۲۰",
+              category: "سیستم‌های توزیع‌شده",
+              readTime: 7,
+              link: "./post-2.html",
+              image: "../public/assets/images/cap.png",
             },
             {
               id: 3,
-              title: "معرفی RustDesk به عنوان جایگزین",
+              title: "آبجکت استورج، جایگزین شدن MinIO و Everything In Between",
               excerpt:
-                "جایگزین آزاد برای TeamViewer و AnyDesk با امکان سلف‌هاست کردن و امنیت بالا برای سازمان‌ها...",
-              author: "علی حسینی",
-              date: "۱۴۰۳/۰۲/۰۵",
-              category: "نرم‌افزار آزاد",
-              readTime: 4,
-              link: "/single-post.html",
-              image: "https://placehold.co/600x450/1e3a8a/ffffff?text=RustDesk",
-            },
-            {
-              id: 4,
-              title: "چرا باید از لینوکس استفاده کنیم؟",
-              excerpt:
-                "دلایل منطقی و امنیتی برای مهاجرت از ویندوز به توزیع‌های مختلف گنو/لینوکس برای برنامه‌نویسان...",
-              author: "محمد کریمی",
-              date: "۱۴۰۳/۰۱/۲۸",
-              category: "لینوکس",
-              readTime: 12,
-              link: "/single-post.html",
-              image:
-                "https://placehold.co/600x450/1e3a8a/ffffff?text=Why+Linux",
-            },
-            {
-              id: 5,
-              title: "آشنایی با Git و Github",
-              excerpt:
-                "آموزش گام به گام سیستم کنترل نسخه گیت و نحوه مشارکت در پروژه‌های متن‌باز گیت‌هاب...",
-              author: "مریم نوری",
-              date: "۱۴۰۳/۰۱/۲۰",
-              category: "برنامه‌نویسی",
-              readTime: 6,
-              link: "/single-post.html",
-              image:
-                "https://placehold.co/600x450/1e3a8a/ffffff?text=Git+Tutorial",
-            },
-            {
-              id: 6,
-              title: "معرفی توزیع اوبونتو ۲۴.۰۴",
-              excerpt:
-                "بررسی ویژگی‌های جدید و تغییرات هیجان‌انگیز در آخرین نسخه پشتیبانی طولانی مدت (LTS) اوبونتو...",
-              author: "حسین اکبری",
-              date: "۱۴۰۳/۰۱/۱۵",
-              category: "اخبار لینوکس",
+                "هر روز میلیاردها فایل جدید روی اینترنت تولید می‌شود. عکس‌هایی که در شبکه‌های اجتماعی آپلود می‌کنیم، ویدئوهای یوتیوب، فایل‌های...",
+              author: "امیرحسین مبینی",
+              date: "۱۴۰۵/۳/۲۰",
+              category: "زیرساخت",
               readTime: 7,
-              link: "/single-post.html",
-              image:
-                "https://placehold.co/600x450/1e3a8a/ffffff?text=Ubuntu+24.04",
-            },
-            {
-              id: 7,
-              title: "کانفیگ اولیه سرور اوبونتو",
-              excerpt:
-                "اقدامات امنیتی و ضروری پس از خرید سرور مجازی (VPS) اوبونتو برای جلوگیری از هک شدن...",
-              author: "رضا علوی",
-              date: "۱۴۰۲/۱۲/۲۵",
-              category: "امنیت",
-              readTime: 10,
-              link: "/single-post.html",
-              image:
-                "https://placehold.co/600x450/1e3a8a/ffffff?text=Server+Config",
-            },
-            {
-              id: 8,
-              title: "Vim یا Nano؟ مسئله این است!",
-              excerpt:
-                "مقایسه جامع بین دو ویرایشگر متن محبوب محیط ترمینال و راهنمای انتخاب بهترین گزینه...",
-              author: "سارا احمدی",
-              date: "۱۴۰۲/۱۲/۱۸",
-              category: "ترمینال",
-              readTime: 5,
-              link: "/single-post.html",
-              image:
-                "https://placehold.co/600x450/1e3a8a/ffffff?text=Vim+vs+Nano",
-            },
-            {
-              id: 9,
-              title: "بهینه‌سازی مصرف باتری در لینوکس",
-              excerpt:
-                "ابزارها و ترفندهایی برای افزایش عمر باتری لپ‌تاپ در هنگام استفاده از توزیع‌های گنو/لینوکس...",
-              author: "علی حسینی",
-              date: "۱۴۰۲/۱۲/۱۰",
-              category: "آموزش",
-              readTime: 6,
-              link: "/single-post.html",
-              image:
-                "https://placehold.co/600x450/1e3a8a/ffffff?text=Linux+Battery",
+              link: "./post-3.html",
+              image: "../public/assets/images/mino.png",
             },
           ],
 

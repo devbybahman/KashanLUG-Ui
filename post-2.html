@@ -1,0 +1,422 @@
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نشست ۲۳۵: ویدیو و صدا دیجیتال | کاشان‌لاگ</title>
+    <script type="module" src="/main.js"></script>
+  </head>
+
+  <body
+    data-page="posts"
+    class="bg-gray-50 text-gray-800 antialiased selection:bg-brand-500 selection:text-white"
+    x-data="{
+          scrolled: false,
+          scrollPercent: 0,
+          mobileMenuOpen: false,
+          tagsMenuOpen: false
+      }"
+    @scroll.window="
+          scrolled = (window.pageYOffset &gt; 20);
+          scrollPercent = Math.round((window.pageYOffset / (document.documentElement.scrollHeight - window.innerHeight)) * 100);
+      "
+  >
+    <!-- ================= HEADER ================= -->
+    <div id="header" class="opacity-0 transition-opacity duration-200"></div>
+
+    <!-- ================= SINGLE POST  ================= -->
+    <main class="pt-32 pb-24 px-4 min-h-screen">
+      <article
+        class="max-w-4xl mx-auto bg-white rounded-4xl shadow-sm border border-gray-100 overflow-hidden"
+      >
+        <div
+          class="relative w-full aspect-video sm:aspect-21/9 bg-gray-100 overflow-hidden"
+        >
+          <div class="">
+            <img
+              src="./public/assets/images/cap.png"
+              alt="پوستر رویداد"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <!-- <div
+            class="absolute top-6 right-6 bg-white/90 backdrop-blur px-4 py-1.5 rounded-full shadow-lg"
+          >
+            <span class="text-sm font-bold text-brand-600">گزارش نشست</span>
+          </div> -->
+        </div>
+
+        <div class="p-6 sm:p-12">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <nav class="flex text-sm text-gray-500 gap-2">
+              <a href="#" class="hover:text-brand-600 transition">خانه</a>
+              <span>/</span>
+              <a href="#" class="hover:text-brand-600 transition"></a>
+              پست های آزاد
+              <span>/</span>
+              <span class="text-gray-800 font-medium"> پست ۳</span>
+            </nav>
+            <span
+              class="text-sm text-gray-500 bg-gray-50 px-3 py-1 rounded-lg border border-gray-100"
+              >منتشر شده در: ۲۰ خرداد ۱۴۰۵</span
+            >
+          </div>
+
+          <h1
+            class="text-[26px] sm:text-4xl md:text-5xl font-black text-gray-900 leading-[1.4] mb-8"
+          >
+            نظریه CAP؛ سازگاری، دسترس‌پذیری یا تحمل پارتیشن؟
+          </h1>
+
+          <div
+            class="bg-brand-50 border border-brand-100 rounded-2xl p-6 sm:p-8 mb-12 grid grid-cols-1 sm:grid-cols-2 gap-6 relative overflow-hidden"
+          >
+            <svg
+              class="absolute left-0 bottom-0 w-32 h-32 text-brand-500 opacity-5 transform -translate-x-10 translate-y-10"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"
+              ></path>
+            </svg>
+
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-brand-600 shadow-sm shrink-0"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-sm text-gray-500 mb-1">نویسنده</span>
+                <strong class="text-lg text-gray-900"> امیرحسین مبینی </strong>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-brand-accent shadow-sm shrink-0"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-sm text-gray-500 mb-1">عنوان </span>
+                <strong class="text-lg text-gray-900">
+                  نظریه CAP در سیستم‌های توزیع‌شده
+                </strong>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-green-600 shadow-sm shrink-0"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-sm text-gray-500 mb-1"
+                  >مدت زمان مطالعه
+                </span>
+                <strong class="text-base text-gray-900"> ۷ دقیقه</strong>
+              </div>
+            </div>
+
+            <!-- <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-purple-600 shadow-sm shrink-0"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  ></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-sm text-gray-500 mb-1">مکان</span>
+                <strong class="text-base text-gray-900"
+                  >دانشکده مهندسی ۲، سالن مطهری</strong
+                >
+              </div>
+            </div> -->
+          </div>
+
+          <div class="post-content">
+            <p>
+              امروزه بسیاری از سامانه‌های بزرگ مانند شبکه‌های اجتماعی، سرویس‌های
+              ابری، فروشگاه‌های اینترنتی و پایگاه‌های داده مدرن به صورت
+              توزیع‌شده طراحی می‌شوند. در این معماری، داده‌ها روی چندین سرور یا
+              گره مختلف نگهداری می‌شوند تا سیستم بتواند مقیاس‌پذیری، تحمل خطا و
+              عملکرد بهتری داشته باشد. اما طراحی چنین سیستم‌هایی همیشه با
+              چالش‌های مهمی همراه است.
+            </p>
+
+            <p>
+              یکی از مهم‌ترین مفاهیم در دنیای سیستم‌های توزیع‌شده، نظریه CAP
+              است. این نظریه توضیح می‌دهد که یک سیستم توزیع‌شده نمی‌تواند به
+              صورت همزمان هر سه ویژگی سازگاری (Consistency)، دسترس‌پذیری
+              (Availability) و تحمل پارتیشن (Partition Tolerance) را به طور کامل
+              تضمین کند.
+            </p>
+
+            <blockquote
+              class="bg-gray-50 border-r-4 border-brand-accent p-6 rounded-l-2xl my-8 italic text-gray-700 font-medium"
+            >
+              نظریه CAP بیان می‌کند که در زمان وقوع پارتیشن شبکه، سیستم باید بین
+              سازگاری داده‌ها و دسترس‌پذیری یکی را انتخاب کند.
+            </blockquote>
+
+            <h2>سه مؤلفه اصلی نظریه CAP</h2>
+
+            <h3>Consistency (سازگاری)</h3>
+
+            <p>
+              سازگاری به این معناست که تمام کاربران در هر لحظه جدیدترین نسخه
+              داده را مشاهده کنند. اگر داده‌ای در یکی از گره‌ها تغییر کند، تمام
+              گره‌های دیگر نیز باید همان داده به‌روز شده را نمایش دهند.
+            </p>
+
+            <h3>Availability (دسترس‌پذیری)</h3>
+
+            <p>
+              دسترس‌پذیری به این معناست که سیستم همیشه به درخواست کاربران پاسخ
+              دهد؛ حتی اگر بخشی از زیرساخت با مشکل مواجه شده باشد. در این حالت
+              ممکن است پاسخ دریافتی جدیدترین داده موجود نباشد.
+            </p>
+
+            <h3>Partition Tolerance (تحمل پارتیشن)</h3>
+
+            <p>
+              پارتیشن شبکه زمانی رخ می‌دهد که ارتباط بین بخشی از گره‌های سیستم
+              قطع شود. تحمل پارتیشن به توانایی سیستم در ادامه فعالیت هنگام وقوع
+              چنین شرایطی اشاره دارد.
+            </p>
+
+            <h2>مدل CA</h2>
+
+            <p>
+              سیستم‌های CA سازگاری و دسترس‌پذیری را تضمین می‌کنند اما تحمل
+              پارتیشن ندارند. این رویکرد معمولاً در سامانه‌های متمرکز یا
+              غیرتوزیع‌شده استفاده می‌شود؛ جایی که احتمال بروز پارتیشن شبکه وجود
+              ندارد یا بسیار کم است.
+            </p>
+
+            <p>
+              در این مدل کاربران همیشه جدیدترین داده را مشاهده می‌کنند و سیستم
+              نیز در دسترس باقی می‌ماند، اما در صورت بروز قطعی شبکه ممکن است کل
+              سامانه از کار بیفتد.
+            </p>
+
+            <h2>مدل AP</h2>
+
+            <p>
+              در سیستم‌های AP دسترس‌پذیری و تحمل پارتیشن در اولویت قرار
+              می‌گیرند. حتی در صورت بروز قطعی شبکه، سیستم همچنان به درخواست
+              کاربران پاسخ می‌دهد.
+            </p>
+
+            <p>
+              نقطه ضعف این رویکرد آن است که برخی کاربران ممکن است داده‌های قدیمی
+              یا به‌روزرسانی‌نشده مشاهده کنند؛ زیرا همه گره‌ها هنوز به وضعیت
+              یکسانی نرسیده‌اند.
+            </p>
+
+            <p>
+              شبکه‌های اجتماعی و سرویس‌های محتوایی معمولاً از این رویکرد استفاده
+              می‌کنند. در چنین سامانه‌هایی مشاهده اطلاعاتی که چند ثانیه یا چند
+              دقیقه قدیمی‌تر باشند مشکل بزرگی ایجاد نمی‌کند، اما از دسترس خارج
+              شدن سرویس می‌تواند میلیون‌ها کاربر را تحت تأثیر قرار دهد.
+            </p>
+
+            <ul>
+              <li>Facebook</li>
+              <li>Instagram</li>
+              <li>Reddit</li>
+              <li>YouTube</li>
+              <li>وب‌سایت‌های خبری و محتوایی</li>
+            </ul>
+
+            <h2>مدل CP</h2>
+
+            <p>
+              در سیستم‌های CP سازگاری داده‌ها و تحمل پارتیشن اهمیت بیشتری نسبت
+              به دسترس‌پذیری دارند. در صورت وقوع پارتیشن شبکه، سیستم ترجیح
+              می‌دهد برخی درخواست‌ها را رد کند تا از نمایش داده‌های ناسازگار
+              جلوگیری شود.
+            </p>
+
+            <p>
+              این رویکرد در سامانه‌هایی استفاده می‌شود که نمایش داده اشتباه
+              می‌تواند خسارت‌های مالی یا عملیاتی ایجاد کند.
+            </p>
+
+            <ul>
+              <li>سیستم‌های بانکی</li>
+              <li>سامانه‌های پرداخت مالی</li>
+              <li>سامانه‌های معاملات بورس</li>
+              <li>سامانه‌های رزرو و فروش بلیت</li>
+            </ul>
+
+            <h2>یک مثال ساده</h2>
+
+            <p>
+              فرض کنید تنها یک صندلی خالی برای یک قطار باقی مانده است. اطلاعات
+              این صندلی روی چندین سرور ذخیره شده و ناگهان ارتباط شبکه بین برخی
+              سرورها قطع می‌شود.
+            </p>
+
+            <p>
+              کاربری که به سرور اصلی متصل است، آخرین صندلی را رزرو می‌کند. اما
+              کاربر دیگری که به سرور جداشده متصل شده است هنوز اطلاعات قدیمی را
+              مشاهده می‌کند و تصور می‌کند صندلی خالی وجود دارد.
+            </p>
+
+            <p>
+              در چنین شرایطی نمایش اطلاعات قدیمی باعث ناسازگاری داده‌ها می‌شود.
+              به همین دلیل سیستم‌های CP ترجیح می‌دهند به جای نمایش اطلاعات
+              نادرست، موقتاً سرویس را برای بخشی از کاربران غیرفعال کنند.
+            </p>
+
+            <blockquote
+              class="bg-gray-50 border-r-4 border-brand-accent p-6 rounded-l-2xl my-8 italic text-gray-700 font-medium"
+            >
+              در کاربردهای حساس مانند بانکداری و رزرو بلیت، صحیح بودن داده‌ها
+              مهم‌تر از در دسترس بودن لحظه‌ای سرویس است.
+            </blockquote>
+
+            <h2>جمع‌بندی</h2>
+
+            <p>
+              نظریه CAP یکی از بنیادی‌ترین مفاهیم در طراحی سیستم‌های توزیع‌شده
+              است. این نظریه نشان می‌دهد که هنگام وقوع پارتیشن شبکه نمی‌توان
+              همزمان به سازگاری، دسترس‌پذیری و تحمل پارتیشن دست یافت. به همین
+              دلیل معماران نرم‌افزار باید با توجه به نیازهای کسب‌وکار، میان
+              مدل‌های AP و CP انتخاب مناسبی انجام دهند.
+            </p>
+
+            <p>
+              درک صحیح CAP به توسعه‌دهندگان کمک می‌کند هنگام انتخاب پایگاه داده
+              یا طراحی معماری سیستم، تصمیم‌های آگاهانه‌تری بگیرند و تعادل مناسبی
+              میان عملکرد، پایداری و صحت داده‌ها برقرار کنند.
+            </p>
+          </div>
+
+          <div
+            class="mt-12 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6"
+          >
+            <!-- <div class="flex flex-wrap gap-2">
+              <span class="text-sm font-bold text-gray-900 ml-2"
+                >برچسب‌ها:</span
+              >
+              <a
+                href="#"
+                class="bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg text-xs hover:bg-brand-500 hover:text-white transition"
+                >FFmpeg</a
+              >
+              <a
+                href="#"
+                class="bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg text-xs hover:bg-brand-500 hover:text-white transition"
+                >لینوکس</a
+              >
+              <a
+                href="#"
+                class="bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg text-xs hover:bg-brand-500 hover:text-white transition"
+                >گزارش نشست</a
+              >
+            </div> -->
+
+            <div class="flex items-center gap-3">
+              <span class="text-sm font-bold text-gray-900">اشتراک‌گذاری:</span>
+              <a
+                href="#"
+                class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-[#0088cc] hover:text-white transition"
+                ><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 0C5.373 0 0 5.373 0 12c0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12"
+                  ></path></svg
+              ></a>
+              <a
+                href="#"
+                class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-[#1DA1F2] hover:text-white transition"
+                ><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+                  ></path></svg
+              ></a>
+            </div>
+          </div>
+
+          <!-- <div class="mt-8 bg-gray-50 rounded-2xl p-6 flex items-center gap-5">
+            <div
+              class="w-16 h-16 rounded-full bg-brand-50 text-brand-500 flex items-center justify-center font-bold text-2xl shrink-0 border-2 shadow-sm"
+            >
+              گ
+            </div>
+            <div>
+              <span class="text-xs text-gray-500 mb-1 block">ارسال کننده:</span>
+              <h4 class="font-bold text-gray-900 text-lg">گودرز جعفری</h4>
+              <p class="text-sm text-gray-600 mt-1">
+                یکی از اعضای فعال جامعه کاشان‌لاگ و علاقه‌مند به تکنولوژی‌های
+                متن‌باز.
+              </p>
+            </div>
+          </div> -->
+        </div>
+      </article>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <div id="footer" class="opacity-0"></div>
+
+    <!-- SCROLL TO BALA -->
+    <div id="scroll-top"></div>
+  </body>
+</html>

@@ -8,7 +8,7 @@
   </head>
 
   <body
-    data-page="post"
+    data-page="posts"
     class="bg-gray-50 text-gray-800 antialiased selection:bg-brand-500 selection:text-white"
     x-data="{
           scrolled: false,
@@ -32,17 +32,19 @@
         <div
           class="relative w-full aspect-video sm:aspect-21/9 bg-gray-100 overflow-hidden"
         >
-          <img
-            src="https://placehold.co/1200x600/1e3a8a/ffffff?text=KashanLUG+Event+235"
+         <div class="">
+           <img
+            src="./public/assets/images/Zig.webp"
             alt="پوستر رویداد"
             class="w-full h-full object-cover"
           />
 
-          <div
+         </div>
+          <!-- <div
             class="absolute top-6 right-6 bg-white/90 backdrop-blur px-4 py-1.5 rounded-full shadow-lg"
           >
             <span class="text-sm font-bold text-brand-600">گزارش نشست</span>
-          </div>
+          </div> -->
         </div>
 
         <div class="p-6 sm:p-12">
@@ -50,22 +52,22 @@
             <nav class="flex text-sm text-gray-500 gap-2">
               <a href="#" class="hover:text-brand-600 transition">خانه</a>
               <span>/</span>
-              <a href="#" class="hover:text-brand-600 transition"
-                >نشست‌های لاگ</a
+              <a href="#" class="hover:text-brand-600 transition"></a>
+                پست های آزاد</a
               >
               <span>/</span>
-              <span class="text-gray-800 font-medium">نشست ۲۳۵</span>
+              <span class="text-gray-800 font-medium"> پست ۱</span>
             </nav>
             <span
               class="text-sm text-gray-500 bg-gray-50 px-3 py-1 rounded-lg border border-gray-100"
-              >منتشر شده در: ۳ آبان ۱۴۰۳</span
+              >منتشر شده در: ۲۰ خرداد ۱۴۰۵</span
             >
           </div>
 
           <h1
             class="text-[26px] sm:text-4xl md:text-5xl font-black text-gray-900 leading-[1.4] mb-8"
           >
-            گزارش نشست ۲۳۵: ویدیو و صدا دیجیتال با نگاهی به FFmpeg
+            زبان برنامه‌نویسی Zig؛ رقیب مدرن C یا آینده برنامه‌نویسی سیستمی؟
           </h1>
 
           <div
@@ -100,10 +102,8 @@
                 </svg>
               </div>
               <div>
-                <span class="block text-sm text-gray-500 mb-1"
-                  >ارائه‌دهنده</span
-                >
-                <strong class="text-lg text-gray-900">سید رحیم فیروزی</strong>
+                <span class="block text-sm text-gray-500 mb-1">نویسنده</span>
+                <strong class="text-lg text-gray-900"> امیرحسین مبینی </strong>
               </div>
             </div>
 
@@ -126,12 +126,10 @@
                 </svg>
               </div>
               <div>
-                <span class="block text-sm text-gray-500 mb-1"
-                  >عنوان ارائه</span
-                >
-                <strong class="text-lg text-gray-900"
-                  >پردازش مدیا با FFmpeg</strong
-                >
+                <span class="block text-sm text-gray-500 mb-1">عنوان </span>
+                <strong class="text-lg text-gray-900">
+                  معرفی Zig؛ نسل جدید برنامه‌نویسی سیستمی
+                </strong>
               </div>
             </div>
 
@@ -155,15 +153,13 @@
               </div>
               <div>
                 <span class="block text-sm text-gray-500 mb-1"
-                  >زمان برگزاری</span
-                >
-                <strong class="text-base text-gray-900"
-                  >شنبه ۳ آذر ۱۴۰۷ - ۱۷:۳۰</strong
-                >
+                  >مدت زمان مطالعه
+                </span>
+                <strong class="text-base text-gray-900"> ۷ دقیقه</strong>
               </div>
             </div>
 
-            <div class="flex items-start gap-4">
+            <!-- <div class="flex items-start gap-4">
               <div
                 class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-purple-600 shadow-sm shrink-0"
               >
@@ -193,50 +189,199 @@
                   >دانشکده مهندسی ۲، سالن مطهری</strong
                 >
               </div>
-            </div>
+            </div> -->
           </div>
 
           <div class="post-content">
-            <p>معرفی جزئی موضوع نشست:</p>
             <p>
-              در این نشست، ما به بررسی دنیای جذاب ویدیو و صدا دیجیتال خواهیم
-              پرداخت و با ابزار محبوب و قدرتمند <strong>FFmpeg</strong> کار
-              خواهیم کرد. این ابزار قدرتمند به عنوان یک تکنولوژی کلیدی در
-              ویرایش، تبدیل فرمت و حتی پخش زنده پرونده‌های صوتی و تصویری شناخته
-              می‌شود. اگر تا به حال نیاز داشته‌اید حجم یک ویدیو را کم کنید بدون
-              اینکه کیفیتش به شدت افت کند، یا خواسته‌اید فرمت‌های مختلف را به هم
-              تبدیل کنید، قطعا نام این ابزار را شنیده‌اید.
+              ... خب آقایون و خانوم‌های محترم اگر در حال مموری منیجمنت با Rust
+              هستید یا در حال Go routing زدن هستید، کیبوردها رو زمین بگذارید که
+              ترند بعدی برای آدمایی که از حضور در جمع‌های ۵ نفره هراس دارن از
+              راه رسید.
+            </p>
+
+            <p>
+              هر چند سال یک بار یک زبان برنامه‌نویسی جدید سر و صدا می‌کند و
+              طرفدارانش ادعا می‌کنند قرار است دنیای توسعه نرم‌افزار را متحول
+              کند. بیشتر این زبان‌ها بعد از مدتی به فراموشی سپرده می‌شوند یا فقط
+              در حوزه‌های خاصی باقی می‌مانند.
+            </p>
+
+            <p>اما داستان Zig کمی متفاوت است.</p>
+
+            <blockquote
+              class="bg-gray-50 border-r-4 border-brand-accent p-6 rounded-l-2xl my-8 italic text-gray-700 font-medium"
+            >
+              سادگی C را حفظ کن، ولی دردسرهای C را تا جای ممکن حذف کن.
+            </blockquote>
+
+            <p>
+              Zig یکی از جذاب‌ترین زبان‌های برنامه‌نویسی سیستمی چند سال اخیر
+              محسوب می‌شود؛ زبانی که با یک هدف مشخص متولد شد.
+            </p>
+
+            <h2>‏Zig اصلاً چیست؟</h2>
+
+            <p>
+              Zig یک زبان برنامه‌نویسی سیستمی، کامپایلری و سطح پایین است که توسط
+              Andrew Kelley طراحی شد.
+            </p>
+
+            <p>
+              هدف اصلی این زبان ارائه جایگزینی مدرن برای زبان‌های C و تا حدی ++C
+              است.
+            </p>
+
+            <p>
+              اما برخلاف بسیاری از زبان‌های مدرن، Zig تلاش نمی‌کند همه چیز را از
+              نو اختراع کند.
             </p>
 
             <blockquote
               class="bg-gray-50 border-r-4 border-brand-accent p-6 rounded-l-2xl my-8 italic text-gray-700 font-medium"
             >
-              این جلسه برای علاقه‌مندان به دنیای ویدیو و صدا، چه تازه‌کارها و چه
-              افراد با تجربه، بسیار مفید خواهد بود و پیشنهاد می‌کنیم با
-              لپ‌تاپ‌های خود (ترجیحاً دارای توزیع‌های گنو/لینوکس) در جلسه حاضر
-              شوید تا به صورت عملی تمارین را انجام دهیم.
+              برنامه‌نویس باید بداند دقیقاً چه اتفاقی در حال رخ دادن است.
             </blockquote>
 
-            <h2>سرفصل‌های این ارائه</h2>
+            <p>
+              به همین دلیل در Zig خبری از ماشین مجازی، Garbage Collector و
+              بسیاری از لایه‌های انتزاعی سنگین نیست.
+            </p>
+
+            <p>
+              کدی که می‌نویسید تقریباً همان چیزی است که روی سخت‌افزار اجرا
+              می‌شود.
+            </p>
+
+            <h2>چرا توسعه‌دهندگان عاشق Zig شده‌اند؟</h2>
+
+            <p>برای درک محبوبیت Zig باید کمی به مشکلات زبان C نگاه کنیم.</p>
+
             <ul>
-              <li>آشنایی با مفاهیم پایه‌ای Codec و Container در مدیا.</li>
-              <li>نصب و راه‌اندازی FFmpeg در توزیع‌های مختلف لینوکس.</li>
-              <li>دستورات پرکاربرد برای تبدیل فرمت‌ها (مثلا MP4 به WebM).</li>
-              <li>چگونه حجم ویدیوها را بدون افت کیفیت محسوس کاهش دهیم؟</li>
-              <li>استخراج صدا از ویدیو و برعکس.</li>
+              <li>مدیریت حافظه دشوار</li>
+              <li>رفتارهای تعریف‌نشده فراوان</li>
+              <li>سیستم Build قدیمی</li>
+              <li>Cross Compilation پیچیده</li>
+              <li>خطاهای رایج اشاره‌گرها</li>
             </ul>
 
             <p>
-              در انتهای جلسه نیز، یک زمان ۳۰ دقیقه‌ای برای پرسش و پاسخ (Q&A) در
-              نظر گرفته شده است تا دوستانی که در پروژه‌های شخصی خود با چالش‌های
-              پردازش مدیا روبرو هستند، بتوانند سوالات خود را مطرح کنند.
+              Zig تلاش می‌کند این مشکلات را حل کند بدون اینکه سرعت و کنترل C را
+              قربانی کند.
+            </p>
+
+            <h2>مدیریت حافظه؛ بدون جادو</h2>
+
+            <p>یکی از مهم‌ترین ویژگی‌های Zig مدیریت حافظه آن است.</p>
+
+            <p>
+              امروزه بسیاری از زبان‌ها از Garbage Collector استفاده می‌کنند اما
+              Zig راه متفاوتی را انتخاب کرده است.
+            </p>
+
+            <ul>
+              <li>مصرف بیشتر حافظه</li>
+              <li>توقف‌های ناگهانی برنامه</li>
+              <li>کاهش قابلیت پیش‌بینی عملکرد</li>
+            </ul>
+
+            <p>
+              در این زبان خبری از Garbage Collector نیست و برنامه‌نویس کنترل
+              کامل روی تخصیص حافظه دارد.
+            </p>
+
+            <h2>سیستم خطای فوق‌العاده</h2>
+
+            <p>یکی از محبوب‌ترین قابلیت‌های Zig سیستم مدیریت خطاهای آن است.</p>
+
+            <ul>
+              <li>خطاهای کمتر در زمان اجرا</li>
+              <li>کد قابل فهم‌تر</li>
+              <li>رفتار قابل پیش‌بینی‌تر</li>
+            </ul>
+
+            <h2>Cross Compilation که واقعاً کار می‌کند</h2>
+
+            <p>
+              کامپایلر Zig به شکل شگفت‌انگیزی در Cross Compilation قدرتمند است و
+              به همین دلیل بسیاری از توسعه‌دهندگان Embedded و سیستم‌عامل‌ها به
+              سمت آن جذب شده‌اند.
+            </p>
+
+            <h2>یک Build System واقعی</h2>
+
+            <p>
+              Build System داخلی Zig یکی از نقاط قوت بزرگ آن محسوب می‌شود و بدون
+              نیاز به ابزارهای جانبی پیچیده می‌توانید پروژه‌های بزرگ را مدیریت
+              کنید.
+            </p>
+
+            <h2>سازگاری فوق‌العاده با C</h2>
+
+            <p>
+              Zig دشمن C نیست؛ برعکس. کتابخانه‌های C تقریباً بدون دردسر قابل
+              استفاده هستند و مهاجرت از C به Zig بسیار ساده‌تر از بسیاری از
+              زبان‌های دیگر است.
+            </p>
+
+            <h2>عملکرد؛ سریع‌تر از چیزی که انتظار دارید</h2>
+
+            <ul>
+              <li>سیستم‌عامل</li>
+              <li>موتور بازی</li>
+              <li>پایگاه داده</li>
+              <li>ابزارهای شبکه</li>
+              <li>نرم‌افزارهای Embedded</li>
+            </ul>
+
+            <p>
+              Zig در تمام این حوزه‌ها عملکردی هم‌تراز با C و ++C ارائه می‌دهد.
+            </p>
+
+            <h2>آیا Zig قاتل C خواهد شد؟</h2>
+
+            <p>
+              واقعیت این است که C بعد از بیش از پنجاه سال هنوز در قلب صنعت
+              نرم‌افزار قرار دارد و میلیون‌ها خط کد بر پایه آن نوشته شده است.
+            </p>
+
+            <p>
+              اما بسیاری از توسعه‌دهندگان جدید ترجیح می‌دهند پروژه‌های تازه را
+              با Zig آغاز کنند.
+            </p>
+
+            <ul>
+              <li>سادگی بیشتر</li>
+              <li>ابزارهای مدرن‌تر</li>
+              <li>ایمنی بالاتر</li>
+              <li>تجربه توسعه بهتر</li>
+            </ul>
+
+            <h2>نقاط ضعف Zig</h2>
+
+            <ul>
+              <li>اکوسیستم کوچک‌تر نسبت به Rust و Go</li>
+              <li>تعداد کمتر کتابخانه‌ها</li>
+              <li>جامعه کاربری کوچک‌تر</li>
+              <li>تغییرات نسبتاً زیاد بین نسخه‌ها</li>
+              <li>کمبود نیروی متخصص در بازار کار</li>
+            </ul>
+
+            <h2>جمع‌بندی</h2>
+
+            <p>
+              Zig یکی از هیجان‌انگیزترین پروژه‌های دنیای برنامه‌نویسی سیستمی در
+              دهه اخیر است. سادگی، عملکرد بالا، ابزارهای مدرن، مدیریت خطای
+              هوشمند، سازگاری عالی با C و قابلیت‌های قدرتمند Cross Compilation
+              باعث شده‌اند Zig به یکی از جدی‌ترین گزینه‌ها برای آینده توسعه
+              نرم‌افزارهای سیستمی تبدیل شود.
             </p>
           </div>
 
           <div
             class="mt-12 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6"
           >
-            <div class="flex flex-wrap gap-2">
+            <!-- <div class="flex flex-wrap gap-2">
               <span class="text-sm font-bold text-gray-900 ml-2"
                 >برچسب‌ها:</span
               >
@@ -255,7 +400,7 @@
                 class="bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg text-xs hover:bg-brand-500 hover:text-white transition"
                 >گزارش نشست</a
               >
-            </div>
+            </div> -->
 
             <div class="flex items-center gap-3">
               <span class="text-sm font-bold text-gray-900">اشتراک‌گذاری:</span>
@@ -278,7 +423,7 @@
             </div>
           </div>
 
-          <div class="mt-8 bg-gray-50 rounded-2xl p-6 flex items-center gap-5">
+          <!-- <div class="mt-8 bg-gray-50 rounded-2xl p-6 flex items-center gap-5">
             <div
               class="w-16 h-16 rounded-full bg-brand-50 text-brand-500 flex items-center justify-center font-bold text-2xl shrink-0 border-2 shadow-sm"
             >
@@ -292,7 +437,7 @@
                 متن‌باز.
               </p>
             </div>
-          </div>
+          </div> -->
         </div>
       </article>
     </main>
