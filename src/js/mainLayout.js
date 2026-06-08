@@ -12,6 +12,28 @@ async function loadPartial(id, path) {
   });
 }
 
+function initReadingProgress() {
+  const isSinglePost = document.body.dataset.page === "post";
+
+  const progressBar = document.getElementById("reading-progress");
+
+  if (!isSinglePost || !progressBar) return;
+
+  progressBar.classList.remove("hidden");
+
+  const updateProgress = () => {
+    const scrollPercent =
+      (window.pageYOffset /
+        (document.documentElement.scrollHeight - window.innerHeight)) *
+      100;
+
+    progressBar.style.width = `${Math.min(scrollPercent, 100)}%`;
+  };
+
+  updateProgress();
+  window.addEventListener("scroll", updateProgress);
+}
+
 async function initLayout() {
   await loadPartial("header", "/partials/header.html");
   await loadPartial("footer", "/partials/footer.html");
@@ -19,6 +41,7 @@ async function initLayout() {
 
   initActiveLinks();
   initScrollTop();
+  initReadingProgress();
 }
 
 function initActiveLinks() {

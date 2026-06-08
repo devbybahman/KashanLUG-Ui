@@ -2,6 +2,10 @@
   class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent"
   :class="scrolled ? 'bg-white/80 backdrop-blur-md shadow-sm border-gray-200 py-3' : 'bg-transparent py-5'"
 >
+  <div
+    id="reading-progress"
+    class="absolute -bottom-1 left-0 h-1 bg-brand-accent transition-all duration-150 ease-out hidden"
+  ></div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-6">
@@ -41,7 +45,7 @@
           <a
             data-nav="team"
             href="./team.html"
-            class="text-sm font-bold text-brand-600 hover:text-brand-900 transition"
+            class="nav-link text-sm font-semibold transition"
             >تیم اجرایی</a
           >
           <a
@@ -116,35 +120,31 @@
     @click.outside="mobileMenuOpen = false"
     x-collapse
     x-cloak
-    class="md:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full"
+    class="md:hidden bg-white border-t border-gray-100 shadow-lg absolute top-14 w-full"
   >
-    <div class="px-4 pt-2 pb-4 space-y-3 flex flex-col">
+    <div class="px-4 pt-2 pb-4 flex flex-col">
       <a
-        data-nav="home"
         href="./index.html"
-        class="mobile-nav-link"
-        class="block px-3 py-2 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-brand-600"
-        >خانه</a
+        class="mobile-nav-link block w-full py-3 text-center rounded-lg text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-brand-600"
       >
+        خانه
+      </a>
       <a
         data-nav="posts"
         href="./posts.html"
-        class="mobile-nav-link"
-        class="block px-3 py-2 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-brand-600"
+        class="mobile-nav-link block w-full py-3 text-center rounded-lg text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-brand-600"
         >پست‌های آزاد</a
       >
       <a
         data-nav="team"
         href="./team.html"
-        class="mobile-nav-link"
-        class="block px-3 py-2 rounded-lg text-base font-medium text-brand-600 hover:bg-gray-50 hover:text-brand-600"
+        class="mobile-nav-link block w-full py-3 text-center rounded-lg text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-brand-600"
         >تیم اجرایی</a
       >
       <a
         href="#"
-        class="mobile-nav-link"
         data-nav=""
-        class="block px-3 py-2 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-brand-600"
+        class="mobile-nav-link block w-full py-3 text-center rounded-lg text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-brand-600"
         >لینک‌های مفید</a
       >
     </div>
