@@ -1,4 +1,6 @@
 <header
+  x-data="{ scrolled: document.body.dataset.headerSolid === 'true', mobileMenuOpen: false, tagsMenuOpen: false }"
+  @scroll.window="scrolled = document.body.dataset.headerSolid === 'true' || (window.pageYOffset > 20)"
   class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent"
   :class="scrolled ? 'bg-white/80 backdrop-blur-md shadow-sm border-gray-200 py-3' : 'bg-transparent py-5'"
 >
@@ -49,10 +51,11 @@
             >تیم اجرایی</a
           >
           <a
-            href="#"
-            data-nav=""
+            href="./about-us.html"
+            data-nav="about"
             class="nav-link text-sm font-semibold transition"
-            >لینک‌های مفید</a
+          >
+            درباره ی ما</a
           >
         </nav>
       </div>
@@ -124,6 +127,7 @@
   >
     <div class="px-4 pt-2 pb-4 flex flex-col">
       <a
+        data-nav="home"
         href="./index.html"
         class="mobile-nav-link block w-full py-3 text-center rounded-lg text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-brand-600"
       >
@@ -142,10 +146,11 @@
         >تیم اجرایی</a
       >
       <a
-        href="#"
-        data-nav=""
+        data-nav="about"
+        href="./about-us.html"
         class="mobile-nav-link block w-full py-3 text-center rounded-lg text-base font-medium text-gray-600 hover:bg-gray-50 hover:text-brand-600"
-        >لینک‌های مفید</a
+      >
+        درباره ما</a
       >
     </div>
   </div>

@@ -7,8 +7,13 @@ async function loadPartial(id, path) {
   const html = await res.text();
 
   el.innerHTML = html;
+
   requestAnimationFrame(() => {
     el.classList.remove("opacity-0");
+
+    if (window.Alpine) {
+      window.Alpine.initTree(el);
+    }
   });
 }
 
@@ -52,6 +57,13 @@ function initActiveLinks() {
       link.classList.add("text-brand-500", "font-bold");
     } else {
       link.classList.add("text-gray-500");
+    }
+  });
+  document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+    if (link.dataset.nav === currentPage) {
+      link.classList.add("text-brand-600!", "font-bold!", "bg-gray-50");
+    } else {
+      link.classList.add("text-gray-600");
     }
   });
 }

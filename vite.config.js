@@ -13,6 +13,7 @@ export default defineConfig({
         profile: resolve(__dirname, "profile.html"),
         login: resolve(__dirname, "Login.html"),
         resume: resolve(__dirname, "resume.html"),
+        about: resolve(__dirname, "about-us.html"),
       },
     },
   },
