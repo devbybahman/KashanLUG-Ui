@@ -661,7 +661,7 @@
               this.isLoading = true;
               const token = localStorage.getItem("token");
 
-              const res = await fetch("http://localhost:5136/profile", {
+              const res = await fetch("https://api.kashanlug.ir/profile", {
                 headers: { Authorization: "Bearer " + token },
               });
 
@@ -777,7 +777,7 @@
               this.isSaving = true;
               const token = localStorage.getItem("token");
 
-              const res = await fetch("http://localhost:5136/profile", {
+              const res = await fetch("https://api.kashanlug.ir/profile", {
                 method: "PUT",
                 headers: {
                   "Content-Type": "application/json",

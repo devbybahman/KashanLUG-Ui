@@ -1,0 +1,548 @@
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>پست ۳   | کاشان‌لاگ</title>
+    <script type="module" crossorigin src="./assets/main-Bbn7p1RK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-Chv_boxF.css">
+  </head>
+
+  <body
+    data-page="post"
+    class="bg-gray-50 text-gray-800 antialiased selection:bg-brand-500 selection:text-white"
+    x-data="{
+          scrolled: false,
+          scrollPercent: 0,
+          mobileMenuOpen: false,
+          tagsMenuOpen: false
+      }"
+    @scroll.window="
+          scrolled = (window.pageYOffset &gt; 20);
+          scrollPercent = Math.round((window.pageYOffset / (document.documentElement.scrollHeight - window.innerHeight)) * 100);
+      "
+  >
+    <!-- ================= HEADER ================= -->
+    <div id="header" class="opacity-0 transition-opacity duration-200"></div>
+
+    <!-- ================= SINGLE POST  ================= -->
+    <main class="pt-32 pb-24 px-4 min-h-screen">
+      <article
+        class="max-w-4xl mx-auto bg-white rounded-4xl shadow-sm border border-gray-100 overflow-hidden"
+      >
+        <div
+          class="relative w-full aspect-video sm:aspect-21/9 bg-gray-100 overflow-hidden"
+        >
+          <div class="">
+            <img
+              src="./assets/mino-Dr1ro0gf.png"
+              alt="پوستر رویداد"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <!-- <div
+            class="absolute top-6 right-6 bg-white/90 backdrop-blur px-4 py-1.5 rounded-full shadow-lg"
+          >
+            <span class="text-sm font-bold text-brand-600">گزارش نشست</span>
+          </div> -->
+        </div>
+
+        <div class="p-6 sm:p-12">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <nav class="flex text-sm text-gray-500 gap-2">
+              <a href="#" class="hover:text-brand-600 transition">خانه</a>
+              <span>/</span>
+              <a href="#" class="hover:text-brand-600 transition"></a>
+              پست های آزاد
+              <span>/</span>
+              <span class="text-gray-800 font-medium"> پست ۲</span>
+            </nav>
+            <span
+              class="text-sm text-gray-500 bg-gray-50 px-3 py-1 rounded-lg border border-gray-100"
+              >منتشر شده در: ۲۰ خرداد ۱۴۰۵</span
+            >
+          </div>
+
+          <h1
+            class="text-[26px] sm:text-4xl md:text-5xl font-black text-gray-900 leading-[1.4] mb-8"
+          >
+            آبجکت استورج، جایگزین شدن MinIO و Everything In Between
+          </h1>
+
+          <div
+            class="bg-brand-50 border border-brand-100 rounded-2xl p-6 sm:p-8 mb-12 grid grid-cols-1 sm:grid-cols-2 gap-6 relative overflow-hidden"
+          >
+            <svg
+              class="absolute left-0 bottom-0 w-32 h-32 text-brand-500 opacity-5 transform -translate-x-10 translate-y-10"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"
+              ></path>
+            </svg>
+
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-brand-600 shadow-sm shrink-0"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-sm text-gray-500 mb-1">نویسنده</span>
+                <strong class="text-lg text-gray-900"> امیرحسین مبینی </strong>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-brand-accent shadow-sm shrink-0"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-sm text-gray-500 mb-1">عنوان </span>
+                <strong class="text-lg text-gray-900">
+                  آبجکت استورج، MinIO و RustFS
+                </strong>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-green-600 shadow-sm shrink-0"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-sm text-gray-500 mb-1"
+                  >مدت زمان مطالعه
+                </span>
+                <strong class="text-base text-gray-900"> ۷ دقیقه</strong>
+              </div>
+            </div>
+
+            <!-- <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-purple-600 shadow-sm shrink-0"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  ></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-sm text-gray-500 mb-1">مکان</span>
+                <strong class="text-base text-gray-900"
+                  >دانشکده مهندسی ۲، سالن مطهری</strong
+                >
+              </div>
+            </div> -->
+          </div>
+
+          <div class="post-content">
+            <p>خب...</p>
+
+            <p>
+              هر روز میلیاردها فایل جدید روی اینترنت تولید می‌شود. عکس‌هایی که
+              در شبکه‌های اجتماعی آپلود می‌کنیم، ویدئوهای یوتیوب، فایل‌های
+              پشتیبان سرورها، لاگ‌های سیستم‌ها، مدل‌های هوش مصنوعی و حتی
+              فایل‌های ساده‌ای که روی سرویس‌های ابری ذخیره می‌کنیم، همگی باید
+              جایی نگهداری شوند.
+            </p>
+
+            <p>اما سؤال اینجاست:</p>
+
+            <p>
+              وقتی تعداد فایل‌ها از چند هزار به چند میلیارد می‌رسد، آیا همان روش
+              سنتی پوشه‌ها و فایل‌های سیستم‌عامل هنوز جواب می‌دهد؟
+            </p>
+
+            <p>پاسخ کوتاه این است: نه.</p>
+
+            <p>اینجاست که مفهوم Object Storage وارد میدان می‌شود.</p>
+
+            <h2>Object Storage چیست؟</h2>
+
+            <p>
+              در سیستم‌های سنتی، فایل‌ها داخل پوشه‌ها قرار می‌گیرند. این ساختار
+              برای لپ‌تاپ شخصی یا یک سرور کوچک عالی است.
+            </p>
+
+            <p>
+              اما تصور کنید قرار باشد صدها میلیون تصویر را بین هزاران سرور مختلف
+              ذخیره کنید. مدیریت چنین ساختاری به سرعت پیچیده و پرهزینه می‌شود.
+            </p>
+
+            <p>
+              Object Storage رویکرد متفاوتی دارد. در این مدل، هر فایل به عنوان
+              یک Object ذخیره می‌شود.
+            </p>
+
+            <p>هر Object شامل سه بخش است:</p>
+
+            <ul>
+              <li>داده اصلی</li>
+              <li>Metadata</li>
+              <li>شناسه یکتا</li>
+            </ul>
+
+            <p>
+              در این معماری دیگر اهمیتی ندارد فایل روی کدام دیسک یا کدام سرور
+              قرار گرفته است. سیستم فقط شناسه Object را می‌شناسد و هر زمان که
+              لازم باشد آن را پیدا می‌کند.
+            </p>
+
+            <blockquote
+              class="bg-gray-50 border-r-4 border-brand-accent p-6 rounded-l-2xl my-8 italic text-gray-700 font-medium"
+            >
+              Object Storage به جای تمرکز روی مسیر فایل، روی خود داده تمرکز
+              می‌کند.
+            </blockquote>
+
+            <p>
+              همین موضوع باعث شده تقریباً تمام سرویس‌های ابری مدرن از این معماری
+              استفاده کنند.
+            </p>
+
+            <h2>چرا Object Storage اینقدر محبوب شد؟</h2>
+
+            <p>
+              دلیل موفقیت Object Storage را می‌توان در چند کلمه خلاصه کرد:
+              مقیاس‌پذیری.
+            </p>
+
+            <p>
+              فرض کنید یک استارتاپ کوچک هستید. امروز فقط چند گیگابایت داده
+              دارید. شش ماه بعد چند ترابایت. دو سال بعد چند پتابایت. Object
+              Storage بدون تغییر اساسی در معماری می‌تواند با این رشد کنار بیاید.
+            </p>
+
+            <p>علاوه بر این:</p>
+
+            <ul>
+              <li>دسترس‌پذیری بسیار بالا دارد</li>
+              <li>برای ذخیره فایل‌های حجیم مناسب است</li>
+              <li>به راحتی بین چندین سرور توزیع می‌شود</li>
+              <li>از طریق API قابل دسترسی است</li>
+              <li>برای محیط‌های Cloud Native ایده‌آل است</li>
+            </ul>
+
+            <h2>استانداردی به نام S3</h2>
+
+            <p>
+              وقتی شرکت Amazon Web Services سرویس S3 را معرفی کرد، شاید کسی فکر
+              نمی‌کرد API آن به استاندارد صنعت تبدیل شود.
+            </p>
+
+            <p>
+              امروزه وقتی درباره Object Storage صحبت می‌کنیم، تقریباً همه چیز
+              حول محور S3 می‌چرخد. اکثر ابزارها، کتابخانه‌ها و سرویس‌های ابری بر
+              اساس API‌های S3 ساخته شده‌اند.
+            </p>
+
+            <p>
+              همین موضوع باعث شد پروژه‌های متن‌باز نیز به دنبال ساخت جایگزین‌های
+              سازگار با S3 بروند. و یکی از موفق‌ترین آن‌ها MinIO بود.
+            </p>
+
+            <h2>پادشاهی MinIO</h2>
+
+            <p>
+              تقریباً برای سال‌های طولانی، MinIO مترادف Object Storage متن‌باز
+              بود. اگر می‌خواستید روی سرورهای خودتان یک سرویس مشابه S3
+              راه‌اندازی کنید، احتمال بسیار زیادی وجود داشت که سراغ MinIO بروید.
+            </p>
+
+            <p>
+              سادگی استقرار، عملکرد فوق‌العاده، مصرف پایین منابع و سازگاری کامل
+              با S3 باعث شدند MinIO به انتخاب اول بسیاری از شرکت‌ها تبدیل شود.
+            </p>
+
+            <p>
+              از استارتاپ‌های کوچک گرفته تا سازمان‌های بزرگ، همه از MinIO
+              استفاده می‌کردند. در بسیاری از زیرساخت‌های Kubernetes نیز MinIO به
+              یکی از اجزای اصلی تبدیل شده بود.
+            </p>
+
+            <blockquote
+              class="bg-gray-50 border-r-4 border-brand-accent p-6 rounded-l-2xl my-8 italic text-gray-700 font-medium"
+            >
+              اما هیچ پادشاهی برای همیشه دوام نمی‌آورد...
+            </blockquote>
+
+            <h2>تغییرات MinIO</h2>
+
+            <p>
+              در سال‌های اخیر تغییرات لایسنس، حذف برخی قابلیت‌ها، محدود شدن
+              بخش‌هایی از اکوسیستم و در نهایت آرشیو شدن مخزن متن‌باز پروژه باعث
+              شد بسیاری از سازمان‌ها به فکر جایگزین‌های جدید بیفتند.
+            </p>
+
+            <p>
+              در همین زمان نامی به سرعت در جامعه زیرساخت و ذخیره‌سازی داده مطرح
+              شد: RustFS
+            </p>
+
+            <p>و حالا بسیاری از مهندسان این سؤال را می‌پرسند:</p>
+
+            <blockquote
+              class="bg-gray-50 border-r-4 border-brand-accent p-6 rounded-l-2xl my-8 italic text-gray-700 font-medium"
+            >
+              آیا RustFS همان چیزی است که MinIO قرار بود باشد؟
+            </blockquote>
+
+            <h2>RustFS چیست؟</h2>
+
+            <p>
+              RustFS یک سیستم ذخیره‌سازی شئ (Object Storage) سازگار با S3 است که
+              با زبان Rust توسعه داده شده است.
+            </p>
+
+            <p>هدف پروژه از ابتدا مشخص بود:</p>
+
+            <p>
+              ساخت یک Object Storage مدرن، سریع، متن‌باز و بدون پیچیدگی‌های
+              تجاری که در سال‌های اخیر گریبان بسیاری از پروژه‌های زیرساختی را
+              گرفته است.
+            </p>
+
+            <p>
+              برخلاف بسیاری از پروژه‌های جدید که صرفاً یک نمونه آزمایشی هستند،
+              RustFS از همان ابتدا روی سازگاری با اکوسیستم S3 تمرکز کرد تا
+              مهاجرت از MinIO تا حد ممکن آسان باشد.
+            </p>
+
+            <h2>چرا جامعه به RustFS توجه کرد؟</h2>
+
+            <p>
+              واقعیت این است که دلیل محبوبیت RustFS فقط زبان Rust نیست. دلیل
+              اصلی زمان ظهور آن بود.
+            </p>
+
+            <p>
+              در دوره‌ای که بسیاری از شرکت‌ها نگران آینده MinIO بودند، RustFS
+              دقیقاً همان چیزی را ارائه کرد که بازار به آن نیاز داشت:
+            </p>
+
+            <ul>
+              <li>متن‌باز</li>
+              <li>سازگار با S3</li>
+              <li>مناسب برای استقرار سازمانی</li>
+              <li>دارای مجوز Apache 2.0</li>
+              <li>قابل استفاده در محیط‌های Multi-Cloud</li>
+            </ul>
+
+            <h2>قدرت Rust را دست‌کم نگیرید</h2>
+
+            <p>
+              هر زمان صحبت از Rust می‌شود، معمولاً دو کلمه تکرار می‌شوند: امنیت
+              حافظه و کارایی.
+            </p>
+
+            <p>
+              RustFS نیز از همین مزایا استفاده می‌کند. برخلاف بسیاری از
+              نرم‌افزارهای زیرساختی قدیمی، RustFS روی زبان Rust ساخته شده که
+              خطاهای متداول مربوط به حافظه را در زمان کامپایل شناسایی می‌کند.
+            </p>
+
+            <p>
+              این موضوع برای سیستمی که قرار است میلیاردها فایل و پتابایت‌ها داده
+              را مدیریت کند اهمیت فوق‌العاده‌ای دارد.
+            </p>
+
+            <h2>مهاجرت از MinIO؛ ساده‌تر از چیزی که فکر می‌کنید</h2>
+
+            <p>
+              یکی از جذاب‌ترین ویژگی‌های RustFS پشتیبانی از مهاجرت مستقیم از
+              MinIO است. توسعه‌دهندگان RustFS حتی قابلیتی معرفی کرده‌اند که
+              امکان جایگزینی مستقیم برخی استقرارهای MinIO با RustFS را فراهم
+              می‌کند.
+            </p>
+
+            <p>
+              این یعنی بسیاری از ابزارها، SDKها و برنامه‌هایی که امروز با S3 کار
+              می‌کنند، بدون تغییرات اساسی می‌توانند با RustFS نیز کار کنند.
+            </p>
+
+            <p>
+              برای سازمان‌هایی که سال‌ها روی MinIO سرمایه‌گذاری کرده‌اند، این
+              موضوع اهمیت بسیار زیادی دارد.
+            </p>
+
+            <h2>مقیاس‌پذیری که برای آینده ساخته شده</h2>
+
+            <p>
+              دنیای داده‌ها در حال انفجار است. مدل‌های هوش مصنوعی، سیستم‌های
+              تحلیلی و پردازش‌های ابری هر روز حجم بیشتری از داده تولید می‌کنند.
+            </p>
+
+            <p>RustFS از ابتدا با همین ذهنیت طراحی شده است.</p>
+
+            <p>
+              معماری توزیع‌شده، Replication، Versioning، Object Locking و قابلیت
+              توسعه در مقیاس‌های بسیار بزرگ از جمله ویژگی‌هایی هستند که این
+              پروژه روی آن‌ها تمرکز دارد.
+            </p>
+
+            <h2>آیا RustFS واقعاً جای MinIO را گرفته است؟</h2>
+
+            <p>هنوز نه. حداقل فعلاً نه.</p>
+
+            <p>
+              MinIO سال‌ها در محیط‌های Production استفاده شده و پشت آن تجربه
+              عملیاتی عظیمی وجود دارد. RustFS پروژه‌ای بسیار جوان‌تر است و هنوز
+              باید در مقیاس‌های گسترده‌تر خودش را ثابت کند.
+            </p>
+
+            <p>اما اگر سؤال این باشد که:</p>
+
+            <blockquote
+              class="bg-gray-50 border-r-4 border-brand-accent p-6 rounded-l-2xl my-8 italic text-gray-700 font-medium"
+            >
+              جدی‌ترین نامزد برای تبدیل شدن به جانشین MinIO کدام است؟
+            </blockquote>
+
+            <p>RustFS بدون شک یکی از اولین نام‌هایی است که مطرح می‌شود.</p>
+
+            <h2>جمع‌بندی</h2>
+
+            <p>
+              سال‌ها MinIO پادشاه بلامنازع Object Storage متن‌باز بود. اما
+              تغییرات اخیر باعث شده جامعه متن‌باز به دنبال گزینه‌های جدید باشد.
+            </p>
+
+            <p>
+              RustFS با تکیه بر Rust، سازگاری کامل با S3، لایسنس Apache 2.0،
+              تمرکز روی عملکرد بالا و مهاجرت آسان از MinIO، خود را به عنوان یکی
+              از جدی‌ترین گزینه‌های آینده معرفی کرده است.
+            </p>
+
+            <p>
+              حالا با آرشیو شدن ریپوزیتوری MinIO احتمالاً قرار است در چند سال
+              آینده نام جدیدی در دنیای Object Storage بر سر زبان‌ها بیفتد.
+              احتمالاً آن نام RustFS خواهد بود.
+            </p>
+          </div>
+
+          <div
+            class="mt-12 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6"
+          >
+            <!-- <div class="flex flex-wrap gap-2">
+              <span class="text-sm font-bold text-gray-900 ml-2"
+                >برچسب‌ها:</span
+              >
+              <a
+                href="#"
+                class="bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg text-xs hover:bg-brand-500 hover:text-white transition"
+                >FFmpeg</a
+              >
+              <a
+                href="#"
+                class="bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg text-xs hover:bg-brand-500 hover:text-white transition"
+                >لینوکس</a
+              >
+              <a
+                href="#"
+                class="bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg text-xs hover:bg-brand-500 hover:text-white transition"
+                >گزارش نشست</a
+              >
+            </div> -->
+
+            <div class="flex items-center gap-3">
+              <span class="text-sm font-bold text-gray-900">اشتراک‌گذاری:</span>
+              <a
+                href="#"
+                class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-[#0088cc] hover:text-white transition"
+                ><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 0C5.373 0 0 5.373 0 12c0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12"
+                  ></path></svg
+              ></a>
+              <a
+                href="#"
+                class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-[#1DA1F2] hover:text-white transition"
+                ><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+                  ></path></svg
+              ></a>
+            </div>
+          </div>
+
+          <!-- <div class="mt-8 bg-gray-50 rounded-2xl p-6 flex items-center gap-5">
+            <div
+              class="w-16 h-16 rounded-full bg-brand-50 text-brand-500 flex items-center justify-center font-bold text-2xl shrink-0 border-2 shadow-sm"
+            >
+              گ
+            </div>
+            <div>
+              <span class="text-xs text-gray-500 mb-1 block">ارسال کننده:</span>
+              <h4 class="font-bold text-gray-900 text-lg">گودرز جعفری</h4>
+              <p class="text-sm text-gray-600 mt-1">
+                یکی از اعضای فعال جامعه کاشان‌لاگ و علاقه‌مند به تکنولوژی‌های
+                متن‌باز.
+              </p>
+            </div>
+          </div> -->
+        </div>
+      </article>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <div id="footer" class="opacity-0"></div>
+
+    <!-- SCROLL TO BALA -->
+    <div id="scroll-top"></div>
+  </body>
+</html>

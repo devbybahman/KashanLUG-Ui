@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>تیم اجرایی | کاشان‌لاگ</title>
-    <script type="module" crossorigin src="./assets/main-CKLr9-kJ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-1E83eZO7.css">
+    <title>تیم اجرایی | کاشان‌لاگ</title>
+    <script type="module" crossorigin src="./assets/main-Bbn7p1RK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-Chv_boxF.css">
   </head>
 
   <body
@@ -33,13 +33,14 @@
           <p
             class="text-gray-600 leading-relaxed md:text-lg max-w-3xl mx-auto md:mx-0 text-justify md:text-right"
           >
-            یک گروه فعال و پرانرژی که داوطلبانه برای گسترش فرهنگ متن‌باز تلاش
-            می‌کنند. با خالقان و پیش‌برندگان این مسیر آشنا شوید.
+            جمعی از داوطلبان و علاقه‌مندان به نرم‌افزار آزاد که با همکاری و
+            اشتیاق، برای رشد جامعه متن‌باز و برگزاری رویدادهای کاشان‌لاگ تلاش
+            می‌کنند.
           </p>
         </div>
 
         <!-- ================= TABS ================= -->
-        <div
+        <!-- <div
           class="flex justify-start md:justify-start mb-10 overflow-x-auto no-scrollbar pb-2"
         >
           <div
@@ -66,11 +67,11 @@
               </button>
             </template>
           </div>
-        </div>
+        </div> -->
 
         <!-- ================= MEMBERS  ================= -->
         <div
-          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+          class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 gap-y-4 xs:gap-4 sm:gap-6"
           :key="activeTab"
         >
           <template
@@ -82,12 +83,12 @@
               class="fade-in-up group cursor-pointer bg-white rounded-3xl p-6 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 relative text-center flex flex-col items-center"
               :style="`animation-delay: ${index * 0.05}s`"
             >
-              <div
-                x-show="member.isLead"
-                class="absolute -top-3 bg-linear-to-r from-orange-400 to-brand-accent text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-md z-10 animate-bounce-slow"
-              >
-                Core Lead
-              </div>
+              <template x-if="member.badge">
+                <div
+                  class="absolute -top-3 bg-linear-to-r from-orange-400 to-brand-accent text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-md z-10 animate-bounce-slow"
+                  x-text="member.badge"
+                ></div>
+              </template>
 
               <div class="relative w-24 h-24 mb-4">
                 <div
@@ -213,7 +214,7 @@
             x-text="activeMember?.bio"
           ></p>
 
-          <div class="grid grid-cols-2 gap-3">
+          <div class="grid grid-cols-2 gap-3 items-center">
             <template x-if="activeMember?.github">
               <a
                 :href="activeMember?.github"
@@ -307,61 +308,172 @@
             // Core
             {
               id: 1,
-              name: "DevByBahman",
-              role: "توسعه‌دهنده ارشد و هم‌بنیان‌گذار",
+              name: "مهلا برگزینی",
               group: "core",
               isLead: true,
-              avatar: "https://avatars.githubusercontent.com/u/175256988?v=4",
-              bio: " توسعه‌دهنده دات‌نت. عاشق دنیای متن‌باز.",
-              github: "https://github.com/DevByBahman",
-              linkedin: "https://linkedin.com/in/DevByBahman",
-              website: "https://devbybahman.com",
+              avatar: "assets/images/mahla.jpg",
+              bio: " Devops",
+              linkedin:
+                "https://www.linkedin.com/in/mahla-bargoziny-a33459365?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+              badge: "راهبر ارشد",
             },
             {
               id: 2,
-              name: "Solitudeofme",
-              role: "توسعه‌دهنده ارشد و هم‌بنیان‌گذار",
+              name: "علیرضا حسن زاده",
               group: "core",
               isLead: true,
-              avatar: "https://avatars.githubusercontent.com/u/174959522?v=4",
-              bio: "خفن ترین مهندس فرانت.",
-              github: "https://github.com/solitudeofme",
-              linkedin: "https://linkedin.com/in/solitudeofme",
-              website: "https://solitudeofme.com",
+              avatar: "assets/images/alireza.jpg",
+              bio: "Data Science",
+              github: "https://github.com/AlirezaXZC",
+              linkedin:
+                "https://www.linkedin.com/in/alirezahassanzade?utm_source=share_via&utm_content=profile&utm_medium=member_androide",
+              badge: "مدیر اجرایی",
             },
-
-            // Web
             {
               id: 3,
-              name: "سارا احمدی",
-              role: "توسعه‌دهنده فرانت‌اند",
-              group: "web",
-              isLead: false,
-              avatar: "https://placehold.co/400?text=Sara",
-              bio: "علاقه‌مند به رابط کاربری و خلق تجربه‌های بصری جذاب.",
-              github: "#",
+              name: "نگار رنجبر",
+              group: "core",
+              isLead: true,
+              avatar: "assets/images/negar.png",
+              bio: "Data science",
+              linkedin:
+                "https://www.linkedin.com/in/negar-ranjbar-81b230338?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+              badge: " منابع انسانی",
             },
             {
               id: 4,
-              name: "محمد کریمی",
-              role: "مدیر زیرساخت (DevOps)",
-              group: "web",
-              isLead: false,
-              avatar: "https://placehold.co/400?text=Mohammad",
-              bio: "متخصص کانتینرها، داکر و امنیت سرورهای لینوکسی.",
-              linkedin: "#",
+              name: "  تینا رستمی",
+              group: "core",
+              isLead: true,
+              avatar: "assets/images/tina.jpg",
+              bio: "AI Engineer",
+              github: " https://github.com/tinars",
+              badge: "مارکتینگ",
             },
-
-            // Events
             {
               id: 5,
-              name: "زهرا کاظمی",
-              role: "مدیر شبکه‌های اجتماعی",
-              group: "events",
-              isLead: false,
-              avatar: "https://placehold.co/400?text=Zahra",
-              bio: "مسئول ارتباط با مخاطبین و اطلاع‌رسانی رویدادها.",
-              linkedin: "#",
+              name: "پارسا فرخیان",
+              group: "core",
+              isLead: true,
+              avatar: "assets/images/parsa.jpg",
+              bio: "Network engineering(passive and active) ",
+              linkedin:
+                "https://www.linkedin.com/in/parsa-farrokhian-3b0166339?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+              badge: "مدیر مالی",
+            },
+            {
+              id: 6,
+              name: "  حسین اصغری",
+              group: "core",
+              isLead: true,
+              avatar: "assets/images/hossein.jpg",
+              bio: "توسعه دهنده نرم افزار",
+              github: "https://github.com/hos8ein",
+              linkedin:
+                "https://www.linkedin.com/in/hosein-asghari-54710a238?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+              badge: "تیم فنی /  backend",
+            },
+            {
+              id: 7,
+              name: " بهمن رنجبر",
+              group: "core",
+              isLead: true,
+              avatar: "assets/images/bahman.png",
+              bio: "Backend Developer",
+              github: "https://github.com/devbybahman",
+              linkedin:
+                "https://www.linkedin.com/in/devbybahman?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+
+              badge: "تیم فنی /  backend",
+            },
+            {
+              id: 8,
+              name: "   نیلوفر استادمحمدی",
+              group: "core",
+              isLead: true,
+              avatar: "assets/images/niloufar.jpg",
+              bio: "Frontend Developer",
+              github: "https://github.com/solitudeofme",
+              linkedin:
+                "https://www.linkedin.com/in/niloufar-ostadmohammadi-1b4728300?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+              badge: "تیم فنی / frontend ",
+            },
+            {
+              id: 9,
+              name: "آتنا معصومی",
+              group: "core",
+              isLead: true,
+              avatar: "assets/images/atena.jpg",
+              bio: "",
+              linkedin:
+                "https://www.linkedin.com/in/atena-masoomi-ghalhari-05338928a?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+              badge: "مسئول سوشال مدیا ",
+            },
+            {
+              id: 10,
+              name: "فردین سراج ",
+              group: "core",
+              isLead: true,
+              avatar: "assets/images/fardin.jpg",
+              bio: "Visual Artist",
+              // linkedin:
+              //   "https://www.linkedin.com/in/atena-masoomi-ghalhari-05338928a?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+              badge: " طراح لوگو ",
+            },
+            {
+              id: 11,
+              name: "   نیما احمدی ",
+              group: "core",
+              isLead: true,
+              avatar: "assets/images/nima.jpg",
+              bio: "AI Engineer",
+              github: "https://github.com/Niwmua",
+              linkedin: "https://www.linkedin.com/in/nima-ahmadi81/",
+              badge: " کادر اجرایی",
+            },
+            {
+              id: 12,
+              name: "  شایان کهنگی",
+              group: "core",
+              isLead: true,
+              avatar: "assets/images/shayan.jpg",
+              bio: "",
+              github: "https://github.com/GeeDook",
+              linkedin: "linkedin.com/in/shayan-kahangi",
+              badge: " زیرساخت  ",
+            },
+            {
+              id: 13,
+              name: "    متین مهربان",
+              group: "core",
+              isLead: true,
+              avatar: "assets/images/matin.jpg",
+              bio: "Product Designer",
+              linkedin:
+                "https://www.linkedin.com/in/matin-mehraban-b477b3387?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+              badge: "گرافیست ",
+            },
+            {
+              id: 14,
+              name: "   امیرحسین مبینی ",
+              group: "core",
+              isLead: true,
+              avatar: "assets/images/amirhossein.jpg",
+              bio: "",
+              github: "https://github.com/TheAmirhosssein",
+              linkedin: "https://www.linkedin.com/in/amirhossein-mobini",
+              badge: "محتوا ",
+            },
+            {
+              id: 15,
+              name: "  مائده پسندیده ",
+              group: "core",
+              isLead: true,
+              avatar: "assets/images/maede.jpg",
+              bio: "Frontend Developer",
+              github: "https://github.com/maede-ps",
+              linkedin: "https://www.linkedin.com/in/maede-pasandide/",
+              badge: " کادر اجرایی",
             },
           ],
 

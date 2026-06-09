@@ -223,7 +223,7 @@
           </div>
 
           <div dir="ltr" class="flex justify-center gap-2 sm:gap-3">
-            <template x-for="(d, i) in 6" :key="i">
+            <template x-for="(d, i) in 4" :key="i">
               <input
                 type="number"
                 maxlength="1"
@@ -423,11 +423,14 @@
               this.isLoading = true;
               this.error = null;
 
-              const res = await fetch("http://localhost:5136/auth/send-otp", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ phoneNumber: "0" + this.phone }),
-              });
+              const res = await fetch(
+                "https://api.kashanlug.ir/auth/send-otp",
+                {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ phoneNumber: "0" + this.phone }),
+                },
+              );
 
               if (!res.ok)
                 throw new Error("ارسال کد با خطا مواجه شد. دوباره تلاش کنید.");
@@ -450,8 +453,8 @@
             let code = "";
             inputs.forEach((i) => (code += i.value));
 
-            if (code.length < 6) {
-              this.error = "لطفا کد ۶ رقمی را کامل وارد کنید.";
+            if (code.length < 4) {
+              this.error = "لطفا کد ۴ رقمی را کامل وارد کنید.";
               return;
             }
 
@@ -459,14 +462,17 @@
               this.isLoading = true;
               this.error = null;
 
-              const res = await fetch("http://localhost:5136/auth/verify-otp", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  phoneNumber: "0" + this.phone,
-                  otp: code,
-                }),
-              });
+              const res = await fetch(
+                "https://api.kashanlug.ir/auth/verify-otp",
+                {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    phoneNumber: "0" + this.phone,
+                    otp: code,
+                  }),
+                },
+              );
 
               if (!res.ok)
                 throw new Error("کد وارد شده اشتباه یا منقضی شده است.");
