@@ -230,22 +230,16 @@
               >
                 <svg
                         class="w-4 h-4 text-gray-400 shrink-0"
-                        fill="none"
-                        stroke="currentColor"
+                        fill="currentColor"
                         viewBox="0 0 24 24"
                 >
-                  <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
-                  ></path>
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                 </svg>
                 <a
                   target="_blank"
                   :href="profile.x"
                   class="hover:text-brand-500 transition-colors break-all"
-                  x-text="profile.github.replace('https://', '')"
+                  x-text="profile.x.replace('https://', '')"
                 ></a>
 
               </li>
@@ -491,21 +485,20 @@
           mobileMenuOpen: false,
           tagsMenuOpen: false,
           profile: {
-            name: "تستتتت",
-            title: "ااشسخبشبهخشس",
-            email: "sfafsafa@dvsg",
-            phone: "09926422102",
-            location: "Kashan, Iran",
+            name: "",
+            title: "",
+            email: "",
+            phone: "",
+            location: "",
             avatar: "",
-            about: "asdasdasdsad",
+            about: "",
             skills: [],
             experience: [],
-            github: "asdasdasd",
-            telegram: "ssss",
-
-            x: "ssss",
-            website: "ss",
-            linkedin: "s",
+            github: "",
+            telegram: "",
+            x: "",
+            website: "",
+            linkedin: "",
           },
           async initApp() {
             this.initTheme();
